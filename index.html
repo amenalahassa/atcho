@@ -873,7 +873,7 @@ async function API(ch,o={}){if(CLIENT)return navig(ch,o);let r;try{r=await fetch
 const nouvelId=()=>'t'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
 const etatSeul=()=>{const {perso,imports,...e}=S;return e};
 async function deposer(nom,cle,objet){if(ECRIT[nom]===cle)return;await API('travaux/'+nom,{method:'PUT',body:JSON.stringify(objet)});ECRIT[nom]=cle}
-function apercuTravail(){if(S.e!==2||ACC||G||!G3.gl||fantome)return;const a=$('c3'),n=min(a.width,a.height);if(n<50)return;const g=[G3.lacet,G3.site,G3.zoom],p=S.items.filter(t=>t.p===S.piece);[G3.lacet,G3.site,G3.zoom]=[p.length&&p.every(t=>t.z==='dos')?PI-.35:.35,.08,1];dessiner3D();const c=el('canvas',{width:260,height:260});c.getContext('2d').drawImage(a,(a.width-n)/2,(a.height-n)/2,n,n,0,0,260,260);S.vue=c.toDataURL('image/webp',.85);[G3.lacet,G3.site,G3.zoom]=g;dessiner3D()}
+function apercuTravail(){if(G3.sale||S.e!==2||ACC||G||!G3.gl||fantome)return;const a=$('c3'),n=min(a.width,a.height);if(n<50)return;const g=[G3.lacet,G3.site,G3.zoom],p=S.items.filter(t=>t.p===S.piece);[G3.lacet,G3.site,G3.zoom]=[p.length&&p.every(t=>t.z==='dos')?PI-.35:.35,.08,1];dessiner3D();const c=el('canvas',{width:260,height:260});c.getContext('2d').drawImage(a,(a.width-n)/2,(a.height-n)/2,n,n,0,0,260,260);S.vue=c.toDataURL('image/webp',.85);[G3.lacet,G3.site,G3.zoom]=g;dessiner3D()}
 function sauver(force){                       // écrit seulement ce qui a changé, une écriture à la fois
   if(encours){encore=true;return encours}
   if(!S.idt)return Promise.resolve();if(force)S.garde=true;const plein=S.items.length||S.garde;   // un travail encore vide n'est pas enregistré, mais ses motifs importés le sont
