@@ -60,7 +60,8 @@ header .fin{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:w
 .res button.vide{border:0;height:100px;margin-top:0}#netf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}@media(max-width:740px){#netf{grid-template-columns:1fr}}
 dialog{width:min(1100px,94vw);border:2px solid var(--noir);border-radius:4px;padding:20px;color:var(--noir);background:var(--blanc)}dialog::backdrop{background:#0D0B0Acc}
 #vets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0 0;max-width:960px}
-.vet{position:relative;padding:12px;text-align:left;display:block;border-color:var(--ligne)}.vet[aria-pressed=true]{background:var(--carte);color:var(--noir);outline:3px solid var(--bleu)}
+.porte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start}.mannequin{display:block;width:100%;height:min(70vh,600px);border:1px solid var(--ligne);border-radius:4px;background:var(--toile);cursor:grab;touch-action:pan-y}.reglesM{display:grid;gap:14px}.ton{width:34px;height:34px;padding:0;min-height:0}.ton[aria-pressed=true]{outline:3px solid var(--bleu);outline-offset:2px}#porteur{margin:14px 0 22px}#pas .porteurC{margin:16px 0}@media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr)}.mannequin{height:min(62vh,460px)}}@media print{#porteur{display:none}}
+.vet{position:relative;padding:12px;text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border-color:var(--ligne)}.vet[aria-pressed=true]{background:var(--carte);color:var(--noir);outline:3px solid var(--bleu)}
 .vet[aria-pressed=true]::after{content:"✓";position:absolute;top:18px;right:18px;width:30px;height:30px;display:grid;place-items:center;background:var(--jaune);border:2px solid var(--noir);font-weight:800;animation:pop .25s both}
 .vet canvas{display:block;width:100%;aspect-ratio:1;border-radius:4px;background:var(--toile);margin-bottom:10px}.vet small{display:block;color:var(--gris);font-size:14px;font-weight:400}
 #vole{position:fixed;z-index:9;pointer-events:none;width:90px;height:60px;object-fit:contain;transform:translate(-50%,-50%)}
@@ -150,7 +151,7 @@ footer{background:var(--noir);color:var(--blanc);padding:36px max(5vw,18px);font
 <div class="bande toile"><div><h2>Pars d'une idée</h2><p>Choisis un modèle, puis change tout ce que tu veux : article, couleurs, motifs.</p><div id="modeles"></div></div></div>
 <div class="bande nuit"><div><h2>Ce qu'on fait pour toi</h2><div class="serv">
   <div class="surgit"><h3>Un vêtement transformé</h3><p>Un motif bien placé, ou des manches et une capuche entièrement couvertes.</p></div>
-  <div class="surgit" style="--i:1"><h3>Pas seulement des vêtements</h3><p>Sac en toile, housse de coussin, tablier, pochette, torchon : si c'est en tissu et que ça va à plat, on regarde.</p></div>
+  <div class="surgit" style="--i:1"><h3>Pas seulement des vêtements</h3><p>Sac, coussin, tablier, bandana, cache-couche, casquette : si c'est en tissu, on regarde ce qui est possible.</p></div>
   <div class="surgit" style="--i:2"><h3>Ton image à toi</h3><p>Un dessin, une photo, le motif de ta famille. Si tu as le droit de l'utiliser, on peut le presser.</p></div></div></div></div>
 <div class="bande soleil"><div><h2>Des motifs de partout</h2><p>Chaque motif dit d'où il vient. Ceux qui s'inspirent d'une tradition sont des dessins originaux, pas des pièces d'artisanat.</p><div id="monde"></div></div></div>
 <div class="bande"><div><h2>Bon à savoir</h2><dl class="savoir">
@@ -196,6 +197,7 @@ footer{background:var(--noir);color:var(--blanc);padding:36px max(5vw,18px);font
   <div class="pied"><span></span><button class="main" id="ferme">Fermer</button></div></dialog>
 <section id="e3" hidden><div id="planche"><h2>Planche à imprimer</h2><p class="lead">Tous tes motifs, à la taille réelle, prêts à téléverser chez l'imprimeur.</p>
   <div class="row" style="margin-bottom:12px"><label class="row" style="gap:8px">Imprimeur <select id="impr" style="width:auto"></select></label><span class="row" id="qtes"></span></div><div class="facts" id="facts"></div><div id="w4" aria-live="polite"></div>
+  <div id="porteur"></div>
   <canvas id="sheet" aria-label="Aperçu de la planche"></canvas>
   <p class="note">Le damier représente la transparence. Les motifs ne sont pas inversés : l'imprimeur s'en occupe.</p>
   <div id="presse"></div>
@@ -526,7 +528,39 @@ const PIECES={
  torchon:{nom:'Torchon ou serviette de table',objet:1,lisse:1,plat:.35,col0:'#f7f5ef',photo:'Devant',base:{L:45,H:65},vue:{c:[0,-32.5,0],d:170},note:NOTE,
    ou:[['Milieu','devant',0,32,32],['Bas','devant',0,53,37],['Haut','devant',0,12,37]]}
 };
-const NOMS={anse1:'Anse',anse2:'Anse',devant:'Devant',dos:'Dos',mancheG:'Manche gauche',mancheD:'Manche droite',capuche:'Capuche',col:'Col',revers:'Revers',dessus:'Dessus',avantG:'Jambe gauche, avant',avantD:'Jambe droite, avant',arriereG:'Jambe gauche, arrière',arriereD:'Jambe droite, arrière'};
+/* Autres articles : beaucoup partent d'une pièce ci-dessus. mes : vraies mesures quand elles diffèrent du gabarit ; demande : à confirmer avant d'accepter */
+const TETE='Notre presse est plate : pour cet article, il faut un accessoire spécial. On te dit si c\'est possible avant que tu décides.',EPAIS='Fermetures, doublure et coutures empêchent parfois de le poser à plat. On vérifie avec toi avant que tu décides.';
+{const P=PIECES,EP=[[0,9.5],[2,13.4],[5,15],[13,15.6],[20,19.5],[28,25.5],[72,26]];Object.assign(P,{
+ raglan:{...P.tshirtc,nom:'T-shirt raglan, manches 3/4',base:{L:53,H:72,M:44},manche:[[0,20.5],[14,18.5],[30,15.5],[44,13.5]],poignet:42},
+ tshirtp:{...P.tshirtc,nom:'T-shirt à poche',col0:'#2f5d43',pocheT:1,ou:P.tshirtc.ou.filter(o=>o[0]!=='Cœur')},
+ court:{...P.tshirtc,nom:'Haut court',col0:'#d8c4a0',base:{L:49,H:46,M:18},corps:[[0,9.5],[2,14.5],[4.5,18.2],[9,19.2],[18,21],[27,24.5],[46,24.5]],manche:[[0,18.5],[10,17.5],[18,16.5]],ourlet:44,poignet:16.5,vue:{c:[0,-24,0],d:150},ou:[['Poitrine','devant',0,26,24],['Cœur','devant',9,17,7],['Milieu du dos','dos',0,24,26],['Manche gauche','mancheG',0,10,8],['Manche droite','mancheD',0,10,8]]},
+ debardeur:{...P.tshirtc,nom:'Débardeur',col0:'#f7f5ef',photo:'Devant et dos',sansManche:1,base:{L:52,H:72},corps:EP,col:13,ou:[['Poitrine','devant',0,29,24],['Bas du devant','devant',-14,60,9],['Milieu du dos','dos',0,30,26]]},
+ pololong:{...P.polo,nom:'Polo manches longues',col0:'#1f2f5c',base:{L:53,H:72,M:62},manche:P.tshirt.manche,court:0,poignet:59,ou:[['Bande de poitrine','devant',0,40,37],['Cœur','devant',10,20,8],['Milieu du dos','dos',0,28,30],['Bras gauche','mancheG',0,26,12],['Bras droit','mancheD',0,26,12]]},
+ hoodiezip:{...P.hoodie,nom:'Hoodie à fermeture éclair',col0:'#6d7178',boutons:1,zip:1,ou:[['Côté gauche','devant',14,28,18],['Côté droit','devant',-14,28,18],...P.hoodie.ou.slice(2)]},
+ demizip:{...P.ouate,nom:'Chandail à demi-fermeture',col0:'#1f2f5c',boutons:1,zip:1,patte:24,colH:6,ou:[['Cœur','devant',11,19,8],['Milieu du devant','devant',0,43,30],...P.ouate.ou.slice(3)]},
+ blouson:{...P.veste,nom:'Veste à fermeture éclair ou polaire',col0:'#2f5d43',boutons:1,zip:1,colH:6.5,note:'Beaucoup de vestes sont en nylon ou imperméables : elles sont refusées. Vérifie l\'étiquette.'},
+ gilet:{...P.veste,nom:'Gilet sans manches',col0:'#5a3d2b',photo:'Devant et dos',boutons:1,zip:1,colH:5.5,sansManche:1,base:{L:58,H:68},corps:[[0,9.5],[2,15],[5,18],[13,18.6],[21,23],[30,29],[68,29]],note:'Les gilets matelassés, en nylon ou à bandes réfléchissantes se pressent mal. Un essai est nécessaire.',ou:[['Côté gauche','devant',14,40,20],['Côté droit','devant',-14,40,20],['Milieu du dos','dos',0,32,32]]},
+ pantalon:{...P.jogging,nom:'Pantalon droit',col0:'#d8c4a0',epais:0,jambe:[[0,10.4],[5,10.8],[20,13],[32,14.4],[60,12.6],[104,11.6]],basJ:101.5},
+ short:{...P.jogging,nom:'Short',col0:'#1f2f5c',base:{L:52,H:50},jambe:[[0,11],[5,11.6],[20,13.4],[32,15],[50,15.6]],basJ:47.5,vue:{c:[0,-25,0],d:160},ou:[['Cuisse gauche','avantG',0,38,12],['Cuisse droite','avantD',0,38,12],['Arrière gauche','arriereG',0,38,12],['Arrière droit','arriereD',0,38,12]]},
+ tenfant:{...P.tshirtc,nom:'T-shirt enfant ou tout-petit',col0:'#f5b81c',mes:{L:40,H:54,M:16},vue:{c:[0,-28,0],d:148},ou:[['Poitrine','devant',0,26,20],['Cœur','devant',9,19,6],['Milieu du dos','dos',0,28,22],['Manche gauche','mancheG',0,12,7],['Manche droite','mancheD',0,12,7]]},
+ henfant:{...P.hoodie,nom:'Hoodie enfant',col0:'#1668c4',mes:{L:44,H:54,M:46},vue:{c:[0,-19,0],d:164},ou:[['Poitrine','devant',0,24,17],['Milieu du dos','dos',0,28,20],['Bras gauche','mancheG',0,26,8],['Bras droit','mancheD',0,26,8],['Capuche, arrière','capuche',0,20,9]]},
+ body:{...P.tshirtc,nom:'Cache-couche bébé',photo:'Devant et dos',base:{L:53,H:82,M:22},mes:{L:22,H:38,M:10},corps:[[0,9.5],[2,15.5],[4.5,19.6],[9,20.8],[18,22.6],[28,26],[50,26],[60,23],[70,14],[76,10],[82,9.5]],ourlet:76,lisse:1,vue:{c:[0,-19,0],d:92},note:'Garde un petit motif souple, loin des boutons-pression. La peau d\'un bébé est sensible : demande à l\'imprimeur si son encre convient.',ou:[['Poitrine','devant',0,30,12],['Milieu du dos','dos',0,30,12]]},
+ couverture:{...P.torchon,nom:'Couverture de bébé',col0:'#f5e6c8',base:{L:76,H:90},vue:{c:[0,-45,0],d:245},ou:[['Milieu','devant',0,45,36],['Coin du bas','devant',22,74,18],['Bas','devant',0,72,37]]},
+ casquette:{nom:'Casquette, 6 panneaux',tete:'casquette',couture:1,lisse:1,demande:TETE,col0:'#17171a',photo:'Devant',base:{L:28,H:13},vue:{c:[0,-6,3],d:62},note:'Mesure le tour de tête, puis divise par deux pour la largeur.',ou:[['Devant','calotte',0,8,8]]},
+ trucker:{nom:'Casquette, 5 panneaux ou filet',tete:'casquette',lisse:1,demande:TETE,col0:'#b3242b',photo:'Devant',base:{L:28,H:14},vue:{c:[0,-6,3],d:62},note:'On presse le panneau de devant, jamais le filet : il fond.',ou:[['Devant','calotte',0,8.5,9]]},
+ visiere:{nom:'Visière',tete:'visiere',lisse:1,demande:TETE,col0:'#f7f5ef',photo:'Devant',base:{L:28,H:5},vue:{c:[0,-7,3],d:60},note:'Le bandeau est étroit : garde un motif de moins de 4 cm de haut.',ou:[['Devant','calotte',0,2.5,6]]},
+ bob:{nom:'Bob ou chapeau à bord',tete:'bob',lisse:1,demande:TETE,col0:'#d8c4a0',photo:'Devant et arrière',base:{L:29,H:17},vue:{c:[0,-6,0],d:70},note:'Le bord a plusieurs coutures : on presse seulement le tour de la calotte.',ou:[['Devant','calotte',0,13,7]]},
+ bandana:{...P.torchon,nom:'Bandana ou foulard carré',col0:'#b3242b',base:{L:55,H:55},vue:{c:[0,-27.5,0],d:155},ou:[['Milieu','devant',0,27.5,34],['Coin','devant',17,44,13],['Bas','devant',0,45,37]]},
+ cordon:{nom:'Sac à cordon',objet:1,lisse:1,plat:2.6,bretelles:.45,col0:'#1668c4',photo:'Devant',base:{L:36,H:44},vue:{c:[0,-22,0],d:128},note:'Souvent en nylon ou en polyester : vérifie l\'étiquette. Garde les cordons hors du plateau.',ou:[['Milieu du devant','devant',0,24,28],['Bas du devant','devant',0,34,26]]},
+ sacados:{nom:'Sac à dos',objet:1,lisse:1,plat:7,boite:1,bretelles:1.9,demande:EPAIS,forme:[[0,.6],[.05,.78],[.14,.94],[.28,1],[1,1]],pocheS:1,col0:'#2f5d43',photo:'Devant, ouvertures et doublure',base:{L:30,H:44},vue:{c:[0,-21,0],d:135},note:'Vide le sac et presse la poche ou le haut du devant, jamais les deux ensemble.',ou:[['Haut du devant','devant',0,14,15],['Poche','devant',0,32,17]]},
+ sport:{nom:'Sac de sport',objet:1,lisse:1,plat:12,boite:1,demande:EPAIS,anse:[9,15,46],col0:'#17171a',photo:'Devant, ouvertures et doublure',base:{L:50,H:28},vue:{c:[0,-9,0],d:150},note:'La toile de coton convient ; le nylon est refusé.',ou:[['Milieu du devant','devant',0,16,20],['Côté gauche','devant',16,16,11]]},
+ glaciere:{nom:'Sac isotherme ou boîte à lunch',objet:1,lisse:1,plat:8,boite:1,demande:'La doublure isolante peut fondre ou se décoller à la chaleur. On vérifie avec toi avant que tu décides.',anse:[6,10,32],col0:'#1668c4',photo:'Devant et doublure',base:{L:28,H:24},vue:{c:[0,-8,0],d:104},note:'Vérifie que la doublure n\'est pas en plastique collé.',ou:[['Milieu du devant','devant',0,14,15]]},
+ banane:{nom:'Sac banane',objet:1,lisse:1,plat:4,boite:1,ceinture:1,demande:EPAIS,forme:[[0,.84],[.25,1],[.6,.97],[.85,.84],[1,.62]],col0:'#e8731a',photo:'Devant, ouvertures et doublure',base:{L:32,H:15},vue:{c:[0,-6,-6],d:92},note:'Garde la fermeture et la sangle hors du plateau.',ou:[['Milieu du devant','devant',0,9,8]]},
+ tabliert:{...P.tablier,nom:'Tablier de taille',col0:'#5a3d2b',base:{L:62,H:32},corps:[[0,29],[4,31],[32,31]],sansAnse:1,vue:{c:[0,-16,-6],d:135},ou:[['Milieu','devant',0,17,22],['Côté gauche','devant',18,18,13],['Côté droit','devant',-18,18,13]]},
+ plage:{...P.torchon,nom:'Serviette de plage ou de bain',col0:'#f5b81c',base:{L:76,H:150},vue:{c:[0,-75,0],d:370},note:'L\'éponge ne convient pas : le motif colle mal sur les boucles. Choisis une serviette rase ou une bande plate.',demande:'Sur du tissu éponge, le motif colle mal. On vérifie la surface avec toi avant que tu décides.',ou:[['Milieu','devant',0,75,37],['Bas','devant',0,128,37],['Haut','devant',0,22,37]]}
+})}
+const GROUPES=[['Hauts','hoodie hoodiezip ouate demizip tshirtc tshirt raglan tshirtp court debardeur polo pololong chemise veste blouson gilet robe'],['Pantalons et shorts','jogging pantalon short'],['Enfants et bébés','tenfant henfant body couverture'],['Tête et cou','casquette trucker visiere bob bonnet bandana cachecou'],['Sacs','sac cordon sacados sport banane glaciere pochette'],['Maison et cuisine','coussin tablier tabliert torchon plage']].map(([n,l])=>[n,l.split(' ')]);
+const NOMS={calotte:'Devant',arriere:'Arrière',visiere:'Visière',bord1:'Bord',bord2:'Bord',anse3:'Anse',anse1:'Anse',anse2:'Anse',devant:'Devant',dos:'Dos',mancheG:'Manche gauche',mancheD:'Manche droite',capuche:'Capuche',col:'Col',revers:'Revers',dessus:'Dessus',avantG:'Jambe gauche, avant',avantD:'Jambe droite, avant',arriereG:'Jambe gauche, arrière',arriereD:'Jambe droite, arrière'};
 function construire(nom,t){                    // t : mesures réelles à plat
   const D=PIECES[nom],B=D.base,ex=t.L/B.L,ey=t.H/B.H,out={};
   const mettre=(id,H,hw,pos,o={})=>{let HW=0;for(let i=0;i<=60;i++)HW=max(HW,hw(H*i/60));out[id]={id,nom:NOMS[id],H,hw,HW,pos,mauvais:[],bandes:[],...o}};
@@ -535,15 +569,28 @@ function construire(nom,t){                    // t : mesures réelles à plat
     mettre('dessus',h+.5,y=>PI*r(y),(x,y)=>{const q=x/r(y);return [r(y)*sin(q),Y(y),r(y)*cos(q)]},{mauvais:[[-99,0,198,h*.35,'Le haut du bonnet est arrondi : la presse plate ne le touchera pas partout.']]});
     const y0=Y(h)+.3,R2=R*1.05;mettre('revers',7,()=>PI*R,(x,y)=>[R2*sin(x/R),y0-y,R2*cos(x/R)],{bandes:[[0,7]]});
     return out}
+  if(D.tete){                                 // casquettes, visière, bob
+    const R=9.4*ex,F=1.1,tour=PI/2*1.0,demi=(f,r,Y)=>(x,y)=>{const a=r(y),q=x/a;return [f*a*sin(q),Y(y),f*F*a*cos(q)]};
+    const loin=[[-105.5*ex,-9,100*ex,99,'Le côté est trop arrondi pour une presse plate.'],[5.5*ex,-9,100*ex,99,'Le côté est trop arrondi pour une presse plate.']];
+    const calotte=(H,r,Y,mauvais,arr)=>{const hw=y=>max(.02,tour*r(y));mettre('calotte',H,hw,demi(1,r,Y),{mauvais:[...mauvais,...loin,...(D.couture?[[-.3,-9,.6,99,'Une couture passe au milieu du devant : le motif peut s\'y soulever.']]:[])],trait:D.couture?new Path2D('M0 0V13M0 0L9 13M0 0L-9 13'):D.tete==='casquette'?new Path2D('M0 0M-7 3V14M7 3V14M-7 3H7'):null,ech:[ex,ey]});mettre('arriere',H,hw,demi(-1,r,Y),{deco:true})};
+    const bec=(y0,Y0)=>mettre('visiere',7,()=>R*1.25,(x,y)=>{const q=x/R,k=y/7,X=R*sin(q)*(1-.06*k);return [X,Y0-.9*k-.022*X*X*k,F*R*cos(q)+y*max(0,cos(q/1.25*PI/2))**.55]},{deco:true});
+    if(D.tete==='casquette'){const h=11*ey,s=y=>y/t.H*PI/2;calotte(t.H,y=>max(.02,R*sin(s(y))**.85),y=>-h*(1-cos(s(y))),[[-99,0,198,t.H*.3,'Le haut est trop arrondi : la presse ne le touchera pas.'],[-99,t.H-1.3,198,99,'Trop près de la visière : la presse ne passera pas.']]);bec(0,-h)}
+    else if(D.tete==='visiere'){calotte(t.H,()=>R,y=>-5-y,[[-99,t.H-.6,198,99,'Trop près de la visière : la presse ne passera pas.']]);bec(0,-5-t.H)}
+    else{const r=table([[0,.02],[7,8.2],[9,8.9],[17,9.6]]),Y=table([[0,0],[7,.4],[9,1.5],[17,9]]);calotte(t.H,y=>max(.02,r(y/ey)*ex),y=>-Y(y/ey),[[-99,0,198,9.5*ey,'Le dessus rejoint le tour par une couture : à éviter.'],[-99,t.H-1,198,99,'Trop près du bord : la couture est épaisse.']]);
+      for(const [id,f] of [['bord1',1],['bord2',-1]])mettre(id,6,()=>PI/2*R,(x,y)=>{const q=x/R,a=9.6*ex+y*.85;return [f*a*sin(q),-9-y*.55,f*F*a*cos(q)]},{deco:true})}
+    return out}
   if(D.objet){                                // sac, coussin, tablier : une ou deux faces, plus les anses
     const ruban=(id,n,l,r,e,axe)=>mettre(id,l,()=>PI*r,(x,y)=>{const a=axe(y/l),b=axe(min(1,y/l+.01)),c=axe(max(0,y/l-.01)),t=unit(moins(b,c)),q=x/r,u=unit(vect(t,n));return [0,1,2].map(i=>a[i]+u[i]*r*.75*sin(q)+n[i]*e*cos(q))},{deco:true});
     const bords=(haut,cote,msg)=>[[-99,-9,198,9+haut,msg],[-99,t.H-cote,198,99,'Le bas est cousu : à éviter.']];
     if(D.corps){const T=table(D.corps),hw=y=>T(y/ey)*ex,R=27*ex;mettre('devant',t.H,hw,(x,y)=>[R*sin(x/R),-y,R*cos(x/R)-R],{mauvais:bords(2,2,'Le haut est cousu : à éviter.')});
-      ruban('anse1',[0,.3,1],62*ex,1.3,.25,s=>{const a=s*PI;return [12*ex*cos(a),-1+25*ey*sin(a)**.8,-1.6-9*sin(a)]});return out}
-    const A=D.plat,B2=nom==='coussin',L=t.L/2,z=(u,s)=>B2?A*max(0,(1-u*u)*(1-s*s))**.55:nom==='torchon'?A*(1+2.2*sin(u*5+s*1.5)*(.4+s*.3)):A*max(0,1-u**4)*(s<0?1-.25*s*s:max(0,1-s**4));
-    const face=f=>(x,y)=>{const u=x/L,s=2*y/t.H-1,p=B2?1-.05*(1-s*s):1,q=B2?1-.05*(1-u*u):1;return [f*x*p,-t.H/2-t.H/2*s*q,nom==='torchon'?z(u*f,s)+f*.06:f*z(u,s)]};
-    for(const [id,f] of [['devant',1],['dos',-1]])mettre(id,t.H,()=>L,face(f),{bandes:B2?[]:[[0,nom==='pochette'?1.2:2]],mauvais:bords(nom==='sac'?3:nom==='pochette'?2.5:1.5,1.5,nom==='pochette'?'La fermeture est en haut : à éviter.':'Le haut est cousu : à éviter.')});
-    if(nom==='sac')for(const [id,f] of [['anse1',1],['anse2',-1]])ruban(id,[0,0,f],62,1.2,.2,s=>{const a=s*PI;return [8.5*ex*cos(a)*(1+.12*sin(a)),-3+27*sin(a)**.7,f*(A*.9+.35+.9*sin(a))]});
+      if(!D.sansAnse)ruban('anse1',[0,.3,1],62*ex,1.3,.25,s=>{const a=s*PI;return [12*ex*cos(a),-1+25*ey*sin(a)**.8,-1.6-9*sin(a)]});return out}
+    const A=D.plat,B2=nom==='coussin',N=nom==='torchon'||PIECES[nom].photo===PIECES.torchon.photo&&A<1,L=t.L/2,F=D.forme&&table(D.forme),hl=y=>F?F(y/t.H)*L:L,z=(u,s)=>D.boite?A*max(0,(1-u**6)*(1-s**8))**.5:B2?A*max(0,(1-u*u)*(1-s*s))**.55:N?A*(1+2.2*sin(u*5+s*1.5)*(.4+s*.3)):A*max(0,1-u**4)*(s<0?1-.25*s*s:max(0,1-s**4));
+    const face=f=>(x,y)=>{const u=x/hl(y),s=2*y/t.H-1,p=B2?1-.05*(1-s*s):1,q=B2?1-.05*(1-u*u):1;return [f*x*p,-t.H/2-t.H/2*s*q,N?z(u*f,s)+f*.06:f*z(u,s)]};
+    for(const [id,f] of [['devant',1],['dos',-1]])mettre(id,t.H,hl,face(f),{deco:f<0&&!!(D.bretelles||D.ceinture),trait:D.pocheS&&f>0?new Path2D('M-12 23.5H12V41H-12ZM-12 25H12'):null,ech:[ex,ey],bandes:B2||D.boite?[]:[[0,nom==='pochette'?1.2:2]],mauvais:[...(D.pocheS?[[-12*ex,22.5*ey,24*ex,3*ey,'La fermeture de la poche passe ici : à éviter.']]:[]),...bords(nom==='sac'?3:nom==='pochette'?2.5:1.5,1.5,nom==='pochette'?'La fermeture est en haut : à éviter.':'Le haut est cousu : à éviter.')]});
+    const an=nom==='sac'?[8.5,27,62]:D.anse;
+    if(an)for(const [id,f] of [['anse1',1],['anse2',-1]])ruban(id,[0,0,f],an[2],1.2,.2,s=>{const a=s*PI;return [an[0]*ex*cos(a)*(1+.12*sin(a)),-3+an[1]*sin(a)**.7,f*(D.boite?A*.8*(1-.6*sin(a)):A*.9+.35+.9*sin(a))]});
+    if(D.bretelles){for(const [id,f] of [['anse1',1],['anse2',-1]])ruban(id,[0,0,-1],t.H,D.bretelles,.3,s=>[f*L*(D.boite?.45:.9),-2-(t.H-5)*s,-(D.boite?A*.95:A*.5)-.5-5*sin(s*PI)]);if(D.boite)ruban('anse3',[0,0,1],12,.9,.3,s=>[4*cos(s*PI),-1+4*sin(s*PI),-1])}
+    if(D.ceinture)ruban('anse1',[0,1,0],70,1.4,1.3,s=>[L*.96*cos(s*PI),-4,-1-24*sin(s*PI)]);
     return out}
   if(nom==='cachecou'){
     const r=.72,A=t.L*2/perim(r),tube=f=>(x,y)=>{const q=angle(x/(t.L/2),r),g=1+.05*cos(y/t.H*TT);return [f*A*g*sin(q),-y,f*A*r*g*cos(q)]};
@@ -553,26 +600,26 @@ function construire(nom,t){                    // t : mesures réelles à plat
     const T=table(D.jambe),hw=y=>T(y/ey)*ex,r=.64,fourche=30*ey,doux=v=>{v=max(0,min(1,v));return v*v*(3-2*v)};
     const jambe=(s,f)=>(x,y)=>{const w=hw(y),v=f*s*x/w,q=angle((1+v)/2,r),A=8*w/perim(r),k=doux((y-fourche*.62)/(fourche*.5)),a=2*w/PI,h=v*PI/2,cx=a+.3+max(0,y-fourche)*.045;
       return [s*((1-k)*A*sin(q)+k*(cx+a*sin(h))),-y,f*((1-k)*A*r*cos(q)+k*a*cos(h))]};
-    for(const [id,s,f] of [['avantG',1,1],['avantD',-1,1],['arriereG',1,-1],['arriereD',-1,-1]])mettre(id,t.H,hw,jambe(s,f),{bandes:[[0,5*ey],[97*ey,t.H]],mauvais:[[-99,-9,198,9+5*ey,'La taille est élastique : à éviter.'],[-99,97*ey,198,99,'Le bas de jambe est épais et extensible : à éviter.']]});
+    for(const [id,s,f] of [['avantG',1,1],['avantD',-1,1],['arriereG',1,-1],['arriereD',-1,-1]])mettre(id,t.H,hw,jambe(s,f),{bandes:[[0,5*ey],[(D.basJ||97)*ey,t.H]],mauvais:[[-99,-9,198,9+5*ey,'La taille est élastique : à éviter.'],[-99,(D.basJ||97)*ey,198,99,D.basJ?'L\'ourlet du bas est cousu : à éviter.':'Le bas de jambe est épais et extensible : à éviter.']]});
     return out}
   const T=table(D.corps),ro=table([[0,.75],[4.5,.36],[12,.5],[30,.6],[72,.62]]),hw=y=>T(y/ey)*ex;
   const corps=(x,y,s)=>{const w=hw(y),r=ro(y/ey),A=4*w/perim(r),q=angle(x/w,r);return [s*A*sin(q),-y,s*A*r*cos(q)]};
   const bas=[-99,D.ourlet*ey,198,99,D.epais?'Le bord-côte du bas est épais et extensible : à éviter.':'L\'ourlet du bas est cousu : à éviter.'];
-  mettre('devant',t.H,hw,(x,y)=>corps(x,y,1),{cou:[9.5*ex,D.col*ey],bandes:[[D.ourlet*ey,t.H]],mauvais:[bas,...(D.boutons?[[-2*ex,-9,4*ex,D.patte?9+D.patte*ey:199,'La patte de boutonnage a des coutures et des boutons : le motif y collerait mal.']]:[]),...(D.poche?[[-18*ex,43*ey,36*ex,22*ey,'La poche a des coutures épaisses : le transfert risque de mal coller.']]:[])],
-    trait:D.poche?new Path2D('M-12 43H12L18 53V65H-18V53Z'):D.boutons?new Path2D(D.patte?`M-1.7 5V${D.patte}H1.7V5`+rep(3,i=>rond(0,10+i*4.5,.5)):`M-1.7 5V${D.base.H}M1.7 5V${D.base.H}`+rep(7,i=>rond(0,11+i*(D.base.H-20)/6,.55))):null,ech:[ex,ey]});
+  mettre('devant',t.H,hw,(x,y)=>corps(x,y,1),{cou:[9.5*ex,D.col*ey],bandes:[[D.ourlet*ey,t.H]],mauvais:[bas,...(D.boutons?[[-2*ex,-9,4*ex,D.patte?9+D.patte*ey:199,D.zip?'La fermeture éclair passe ici : le motif doit rester à côté.':'La patte de boutonnage a des coutures et des boutons : le motif y collerait mal.']]:[]),...(D.poche?[[-18*ex,43*ey,36*ex,22*ey,'La poche a des coutures épaisses : le transfert risque de mal coller.']]:[]),...(D.pocheT?[[4.5*ex,18*ey,11*ex,13*ey,'La poche a des coutures : le motif risque de mal coller.']]:[])],
+    trait:D.poche||D.boutons||D.pocheT?new Path2D((D.poche?'M-12 43H12L18 53V65H-18V53Z':'')+(D.pocheT?'M4.5 18H15.5V29L10 31L4.5 29ZM4.5 20H15.5':'')+(D.zip?`M-.9 2V${D.patte||D.base.H}M.9 2V${D.patte||D.base.H}M0 2V${D.patte||D.base.H}`:D.patte?`M-1.7 5V${D.patte}H1.7V5`+rep(3,i=>rond(0,10+i*4.5,.5)):D.boutons?`M-1.7 5V${D.base.H}M1.7 5V${D.base.H}`+rep(7,i=>rond(0,11+i*(D.base.H-20)/6,.55)):'')):null,ech:[ex,ey]});
   mettre('dos',t.H,hw,(x,y)=>corps(x,y,-1),{cou:[9.5*ex,2*ey],bandes:[[D.ourlet*ey,t.H]],mauvais:[bas]});
   // Manche : tube qui part de l'épaule, tourne vers le bas, puis descend
-  const TM=table(D.manche),em=t.M/B.M,mh=y=>TM(y/em)*ex,ax=[[12.5*ex,-10.6*ey]],pas=.5,ta=table([[0,.16],[6,.3],[14,.95],[22,1.2],[62,1.27]]),al=v=>ta(v);
+  if(!D.sansManche){const TM=table(D.manche),em=t.M/B.M,mh=y=>TM(y/em)*ex,ax=[[12.5*ex,-10.6*ey]],pas=.5,ta=table([[0,.16],[6,.3],[14,.95],[22,1.2],[62,1.27]]),al=v=>ta(v);
   let av=0;ax[0].push(al(0));              // on avance selon la longueur du dessus du bras, celle qu'on mesure
   for(let v=0;v<t.M+1;v+=pas){const p=ax[ax.length-1],g=al(av),d=pas/(1+mh(v)/PI*(al(av+.2)-g)*5);av+=d;ax.push([p[0]+cos(g)*d,p[1]-sin(g)*d,al(av)])}
   const manche=s=>(x,y)=>{const i=min(ax.length-2,y/pas|0),k=y/pas-i,g=ax[i][2]+(ax[i+1][2]-ax[i][2])*k,r=mh(y)/PI,q=x/r;
     const X=ax[i][0]+(ax[i+1][0]-ax[i][0])*k,Y=ax[i][1]+(ax[i+1][1]-ax[i][1])*k;
     return [s*(X+r*cos(q)*sin(g)),Y+r*cos(q)*cos(g),-s*r*sin(q)]};
   for(const [id,s] of [['mancheG',1],['mancheD',-1]])mettre(id,t.M,mh,manche(s),{manche:true,bandes:[[D.poignet*em,t.M]],
-    mauvais:[[-99,D.poignet*em,198,99,D.court?'Le bas de la manche est cousu : à éviter.':'Le poignet est épais et cousu : à éviter.'],[-99,0,198,4,'Tout en haut, le motif passe sous la couture d\'épaule.']]});
+    mauvais:[[-99,D.poignet*em,198,99,D.court?'Le bas de la manche est cousu : à éviter.':'Le poignet est épais et cousu : à éviter.'],[-99,0,198,4,'Tout en haut, le motif passe sous la couture d\'épaule.']]});}
   if(D.capuche){
     const r=table([[0,.05],[5,5],[10,9.2],[19,12.6],[27,12],[34,10]]),Y=y=>y<19?24-13*(1-cos(y/19*PI/2)):11-(y-19),op=table([[0,0],[5,0],[11,.62],[18,.82],[27,.66],[34,.06]]);
-    mettre('capuche',34,y=>(PI-op(y))*r(y),(x,y)=>{const R=r(y),q=x/R;return [-R*sin(q),Y(y),-R*1.1*cos(q)-1+y*.03]},{bandes:[],mauvais:[[-99,0,198,9,'Le sommet de la capuche est arrondi et cousu : la presse plate y passe mal.']]});
+    const e=D.mes?ex:1;mettre('capuche',34*e,y=>(PI-op(y/e))*r(y/e)*e,(x,y)=>{const v=y/e,R=r(v),q=x/e/R;return [-R*sin(q)*e,Y(v)*e,(-R*1.1*cos(q)-1+v*.03)*e]},{bandes:[],mauvais:[[-99,0,198,9*e,'Le sommet de la capuche est arrondi et cousu : la presse plate y passe mal.']]});
   }else{
     const f=q=>{const c=cos(q),y=(c>0?D.col:2)*ey*abs(c)**1.24+.45;const x=9.4*ex*sin(q);return corps(c>0?x:-x,max(.05,y),c>0?1:-1)};
     let L=0,p=f(0);for(let i=1;i<=120;i++){const n=f(i*PI/120);L+=hypot(n[0]-p[0],n[1]-p[1],n[2]-p[2]);p=n}
@@ -584,7 +631,7 @@ function construire(nom,t){                    // t : mesures réelles à plat
 /* ---------- État ---------- */
 const CLE='afri-atelier-2';
 const depart=()=>({v:4,e:1,mode:'seul',ens:['hoodie'],par:CLIENT?'reg':'cat',filtre:'',perso:{},choix:'adinkrahene',c:['#d9a874','#f2e8d8'],piece:'hoodie',z:'devant',sel:null,n:1,imports:{},items:[],
- t:Object.fromEntries(Object.entries(PIECES).map(([k,p])=>[k,{...p.base,col:p.col0,q:1,tissu:'',taille:''}])),dem:{nom:'',contact:'',date:'',note:'',regles:'',outil:'',envoi:0},fait:{},
+ t:Object.fromEntries(Object.entries(PIECES).map(([k,p])=>[k,{...p.base,...p.mes,col:p.col0,q:1,tissu:'',taille:''}])),dem:{nom:'',contact:'',date:'',note:'',regles:'',outil:'',envoi:0},fait:{},
  o:{imp:1,larg:22,min:20,pas:10,marge:.5,esp:.8,net:true,prix:0}});
 let S=depart(),K=1,O=[0,0],drag=null,plan=null,V=null,cleV='';
 let G=false;                                      // modèle 3D en grand
@@ -620,7 +667,7 @@ function poserMotifs(c,z){for(const t of surZone(z))if(t.plein)remplir(c,t,parti
    L'impression est coupée en panneaux qui tiennent chacun sur le plateau de la presse. */
 const RETRAIT=.8;                              // cm gardés libres le long des coutures
 function fenetre(v){                           // hauteur utilisable, et endroits à laisser vides
-  if(v.deco||/^(col|revers|dessus)$/.test(v.id))return null;let y0=0,y1=v.H;const trous=[];
+  if(v.deco||/^(col|revers|dessus|calotte)$/.test(v.id))return null;let y0=0,y1=v.H;const trous=[];
   if(v.id==='capuche')return {y0:3,y1:v.H-1,trous};
   for(const [X,Y,L,H] of v.mauvais)if(L>=198){if(Y<=0)y0=max(y0,Y+H);else y1=min(y1,Y)}else trous.push([X,Y,L,H]);return {y0,y1,trous}}
 function panneaux(t,v){const f=fenetre(v),l=[];if(!f)return l;const deux=v.manche||v.id==='capuche',ny=Math.ceil((f.y1-f.y0)/PLAQUE),dy=(f.y1-f.y0)/ny;
@@ -644,7 +691,7 @@ function habiller(zs,m,c1,c2){                 // pose le motif sur une ou deux 
   const M=MOTIFS[m],q=M.bb[2]/M.bb[3],w=max(4,min(largMax(m),dix(q>2?24:S.piece==='pochette'?8:12))),colle=M.bord===0||M.cat==='tissu'||M.cat==='frise';let t;
   for(const z of zs){S.items=S.items.filter(u=>!(u.p===S.piece&&u.z===z&&u.plein));t={id:S.n++,m,p:S.piece,z,x:0,y:dix(parties()[z].H/2),w,r:0,c1,c2,plein:1,esp:colle?0:1.5};S.items.unshift(t)}
   S.sel=t.id;S.z=t.z;arme=fantome=null;G3.tampon=performance.now();return t}
-const boutonsPlein=(mo,suite)=>[el('p',{className:'lab',textContent:'Ou couvrir toute une partie :'}),el('div',{className:'row',style:'gap:6px'},...pleinsDe().map(([n,l])=>el('button',{textContent:n,disabled:!mo,style:'padding:5px 9px;font-size:14px',onclick:()=>{const t=arme?null:sel(),m=arme||t.m,c=t?[t.c1,t.c2]:S.c;if(t&&!t.plein)retirer();habiller(l,m,...c);suite()}})))];
+const boutonsPlein=(mo,suite)=>!pleinsDe().length?[]:[el('p',{className:'lab',textContent:'Ou couvrir toute une partie :'}),el('div',{className:'row',style:'gap:6px'},...pleinsDe().map(([n,l])=>el('button',{textContent:n,disabled:!mo,style:'padding:5px 9px;font-size:14px',onclick:()=>{const t=arme?null:sel(),m=arme||t.m,c=t?[t.c1,t.c2]:S.c;if(t&&!t.plein)retirer();habiller(l,m,...c);suite()}})))];
 const jumeau=t=>t?.plein?S.items.find(u=>u!==t&&u.plein&&u.p===t.p&&u.m===t.m&&u.z===t.z.replace(/[GD]$/,x=>x==='G'?'D':'G')):null;   // l'autre manche ou l'autre jambe suit les mêmes réglages
 const accorder=t=>{const j=jumeau(t);if(j)for(const k of ['w','r','esp','c1','c2'])j[k]=t[k]};
 
@@ -797,8 +844,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ED){if(arme)armer(null);els
 $('stage').onkeydown=e=>{const t=sel(),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!t)return;
   if(d){t.x=dix(t.x+d[0]*(e.shiftKey?1:.1));t.y=dix(t.y+d[1]*(e.shiftKey?1:.1))}else if(e.key==='Delete')retirer();else return;e.preventDefault();maj()};
 const taille=(m,z,w)=>{const q=MOTIFS[m].bb,mh=z==='col'?1.8:z==='revers'?5.5:z.startsWith('manche')?16:w*1.3;return max(1,min(largMax(m),dix(min(w,mh*q[2]/q[3]))))};
-function placerA(t,o){const p=PIECES[t.p],b=p.base,m=S.t[t.p],v=parties()[o[1]],ex=m.L/b.L,ey=v.manche?m.M/b.M:o[1]==='capuche'||o[1]==='col'||o[1]==='revers'?1:m.H/b.H;
-  t.z=o[1];t.x=dix(o[2]*(o[1]==='capuche'?1:ex));t.y=dix(o[3]*ey);t.w=taille(t.m,t.z,o[4]);t.r=0;delete t.plein;delete t.esp;S.z=t.z;montrer(t.z,t.x,t.y)}
+function placerA(t,o){const p=PIECES[t.p],b=p.base,m=S.t[t.p],v=parties()[o[1]],ex=m.L/b.L,ec=o[1]==='capuche'&&p.mes?ex:0,ey=v.manche?m.M/b.M:ec||o[1]==='capuche'||o[1]==='col'||o[1]==='revers'?ec||1:m.H/b.H;
+  t.z=o[1];t.x=dix(o[2]*(o[1]==='capuche'?ec||1:ex));t.y=dix(o[3]*ey);t.w=taille(t.m,t.z,o[4]);{let a=v.cou?v.cou[1]:0,b=v.H;for(const [X,Y,L,H] of v.mauvais)if(L>=198){if(Y<=0||Y+H<t.y)a=max(a,Y+H);else if(Y>=t.y)b=min(b,Y)}const q=2*min(t.y-a,b-t.y);if(q>2)t.w=max(1,min(t.w,Math.floor(q*MOTIFS[t.m].bb[2]/MOTIFS[t.m].bb[3]*10)/10))}t.r=0;delete t.plein;delete t.esp;S.z=t.z;montrer(t.z,t.x,t.y)}
 
 /* ---------- Étape 2 : moteur 3D maison (WebGL 2) ---------- */
 const TOILE=[.945,.933,.902,1];
@@ -837,15 +884,17 @@ function texture(v){                          // peint la partie en haute défin
   const c=cv.getContext('2d');c.scale(w/(2*v.HW),h/v.H);c.translate(v.HW,0);tissu(c,v,S.t[S.piece].col);poserMotifs(c,v.id);
   if(CLIENT&&P==='ajuste'){const t=sel();if(t?.z===v.id&&!t.plein){const q=haut(t);c.save();c.translate(t.x,t.y);c.rotate(t.r*PI/180);c.setLineDash([1.2,.8]);c.strokeStyle='#0E7FD6';c.lineWidth=.45;c.strokeRect(-t.w/2-.5,-q/2-.5,t.w+1,q+1);c.restore()}}
   if(!CLIENT&&S.e===2&&!G&&v.id===S.z){c.strokeStyle='#0E7FD6';c.lineWidth=PIECES[S.piece].lisse?.5:1.2;c.stroke(contour(v))}   // repère : la partie ouverte à plat
-  gl.bindTexture(gl.TEXTURE_2D,m.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);
+  envoyer(m,cv)}
+function envoyer(m,cv){const gl=G3.gl;gl.bindTexture(gl.TEXTURE_2D,m.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);
   if(G3.net)gl.texParameterf(gl.TEXTURE_2D,G3.net.TEXTURE_MAX_ANISOTROPY_EXT,8);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
-function monter(){const gl=G3.gl;for(const m of Object.values(G3.m)){gl.deleteVertexArray(m.a);m.b.forEach(b=>gl.deleteBuffer(b));gl.deleteTexture(m.t)}G3.m={};
+function monter(){const gl=G3.gl;for(const m of Object.values(G3.m)){gl.deleteVertexArray(m.a);m.b.forEach(b=>gl.deleteBuffer(b));gl.deleteTexture(m.t)}G3.m={};monterSans()}
+function monterSans(){const gl=G3.gl;       // crée les surfaces de V sans effacer les précédentes
   for(const v of Object.values(V)){const [d,ix]=maillage(v,!PIECES[S.piece].lisse&&v.id!=='col'),a=gl.createVertexArray(),b=[gl.createBuffer(),gl.createBuffer()];gl.bindVertexArray(a);
     gl.bindBuffer(gl.ARRAY_BUFFER,b[0]);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);[[3,0],[3,12],[2,24]].forEach(([n,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,32,o)});
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b[1]);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix,gl.STATIC_DRAW);G3.m[v.id]={a,b,t:gl.createTexture(),n:ix.length}}
   gl.bindVertexArray(null);G3.sale=false}
-function camera(W,H){
-  const {c,d}=PIECES[S.piece].vue,u=min(1,(performance.now()-G3.tampon)/420),D=d*G3.zoom*(G3.auto?1+.09*sin(u*PI):1)*max(1,.95*H/W),cs=cos(G3.site),e=[c[0]+D*cs*sin(G3.lacet),c[1]+D*sin(G3.site),c[2]+D*cs*cos(G3.lacet)];
+function camera(W,H,vue,g=G3){
+  const {c,d}=vue||PIECES[S.piece].vue,u=min(1,(performance.now()-G3.tampon)/420),D=d*g.zoom*(!vue&&G3.auto?1+.09*sin(u*PI):1)*(vue?1:max(1,.95*H/W)),cs=cos(g.site),e=[c[0]+D*cs*sin(g.lacet),c[1]+D*sin(g.site),c[2]+D*cs*cos(g.lacet)];
   const z=unit(moins(e,c)),x=unit(vect([0,1,0],z)),y=vect(z,x),f=1/Math.tan(.25),n=D*.2,l=D*3,A=f*H/W,q=(l+n)/(n-l),w=2*l*n/(n-l),s=a=>a[0]*e[0]+a[1]*e[1]+a[2]*e[2];
   const M=[];for(let i=0;i<3;i++)M.push(A*x[i],f*y[i],q*z[i],-z[i]);M.push(-A*s(x),-f*s(y),-q*s(z)+w,s(z));return {M,e}}
 function dessiner3D(pick){
@@ -870,6 +919,85 @@ function montrer(z,x=0,y=null){                // tourne le modèle vers un poin
   if(G3.dessus||G||S.e!==2)return;const v=parties()[z],b=min(v.H-.6,max(.6,y??v.H*.45)),a=max(-v.hw(b)+.5,min(v.hw(b)-.5,x));
   const n=unit(vect(moins(v.pos(a+.4,b),v.pos(a-.4,b)),moins(v.pos(a,b-.4),v.pos(a,b+.4))));
   G3.cible={lacet:Math.atan2(n[0],n[2]),site:min(.7,max(-.2,n[1]*.6+.08))};G3.repos=performance.now()+4000}
+/* ---------- Mannequin 3D : la création portée par une silhouette dessinée ici, sans modèle ni bibliothèque externe ----------
+   Repère adulte en cm : 0 = base du cou, sol à -147. Chaque vêtement garde ses vraies mesures. */
+const MN={l:[],vues:[],lacet:.35,site:.04,zoom:1,auto:true,peau:'#6f4327',cheveux:'afro',cadre:'corps',cv:null,raf:0,d:null};
+const PEAUX=[['Très foncé','#3f2519'],['Foncé','#6f4327'],['Moyen','#a06a42'],['Clair','#d9a982'],['Neutre','#b9b4a8']],COIFFES=[['afro','Afro'],['court','Court'],['chignon','Chignon'],['rase','Rasé']];
+const PORTE=k=>{const p=PIECES[k];if(p.pantalon)return 'bas';if(k==='robe'||k==='body')return 'tout';if(p.tete||k==='bonnet')return 'tete';if(k==='cachecou')return 'cou';if(k==='tablier'||k==='tabliert')return 'devant';if(p.bretelles)return 'dos';if(k==='banane')return 'taille';if(['sac','sport','glaciere'].includes(k))return 'main';return p.corps?'haut':null};
+function personnes(l){                         // répartit les articles entre autant de mannequins qu'il en faut
+  const R=[];for(const k of l){const z=PORTE(k);if(!z)continue;const ech=PIECES[k].mes?PIECES[k].mes.L/PIECES[k].base.L:1,pris=q=>z==='tout'?q.k.haut||q.k.bas||q.k.tout:q.k[z]||(z==='haut'||z==='bas')&&q.k.tout||z==='devant'&&q.k.taille||z==='taille'&&q.k.devant;
+    let q=R.find(q=>q.ech===ech&&!pris(q));if(!q)R.push(q={ech,k:{}});q.k[z]=k}
+  return R}
+const TETE_=(()=>{const H=24,w=y=>{const t=y/H*PI,c=cos(t);return max(.02,sin(t))**.8*(c<0?1-.3*(-c)**1.3:1)},Y=y=>21.4+11.9*cos(y/H*PI);return {H,
+  pos:(q,y,g=0)=>{const c=w(y),n=Math.exp(-((q/.17)**2))*Math.exp(-(((y-14.2)/1.9)**2))*(q>-1&&q<1?1.7:0);return [(7.5+g)*c*sin(q),Y(y)+g*cos(y/H*PI),1+(9.2+g)*c*cos(q)*(cos(q)<0?1.02:.94)+n]}}})();
+function visage(c,peau){                       // peint sur la peau : sourcils, yeux fermés, bouche
+  const o='#1c110c';c.lineCap='round';for(const s of [-1,1]){c.strokeStyle=o;c.lineWidth=.55;c.beginPath();c.moveTo(s*2,10.3);c.quadraticCurveTo(s*3.8,9.1,s*5.6,10.2);c.stroke();c.lineWidth=.42;c.beginPath();c.moveTo(s*2.2,12.4);c.quadraticCurveTo(s*3.8,13.7,s*5.4,12.4);c.stroke();for(const i of [0,1,2]){c.lineWidth=.22;c.beginPath();c.moveTo(s*(4.2+i*.6),12.95-i*.17);c.lineTo(s*(4.6+i*.75),13.6-i*.25);c.stroke()}}
+  c.fillStyle=clair(peau)?'#a9645a':'#63302a';c.beginPath();c.moveTo(-2.3,17.6);c.quadraticCurveTo(-.8,16.7,0,17.05);c.quadraticCurveTo(.8,16.7,2.3,17.6);c.quadraticCurveTo(0,19.3,-2.3,17.6);c.fill();c.strokeStyle='#0004';c.lineWidth=.16;c.beginPath();c.moveTo(-2.2,17.6);c.quadraticCurveTo(0,17.95,2.2,17.6);c.stroke()}
+function corpsHumain(q){                       // surfaces du corps : même format que les parties d'un vêtement
+  const l=[],peau=MN.peau,base='#e6e1d6',noir='#17110e',sol=68+82*q.jambe,aj=(H,hw,pos,col,o={})=>{let HW=0;for(let i=0;i<=40;i++)HW=max(HW,hw(H*i/40));l.push({v:{id:'corps'+l.length,H,hw,HW,pos,bandes:[],mauvais:[]},col,...o})};
+  const boule=(X,Y,Z,a,b,d,col,o)=>aj(PI,()=>PI,(x,y)=>[X+a*sin(y)*sin(x),Y+b*cos(y),Z+d*sin(y)*cos(x)],col,o);
+  const tx=table([[0,5.4],[2,9.4],[4.5,15],[9,16],[18,16],[28,15.2],[40,13.2],[50,14.6],[60,16.4],[66,15],[70,9]]),tz=table([[0,5.4],[2,4.6],[4.5,4.9],[9,6.6],[18,8.8],[28,9.2],[40,8.2],[50,9],[60,9.8],[66,8.8],[70,5]]);
+  const nu=PIECES[q.k.haut]?.sansManche?table([[0,1],[3,.84],[5,.78],[14,.76],[20,.9],[26,1]]):()=>1;
+  aj(70,()=>PI,(x,y)=>[tx(y)*nu(y)*sin(x),-y,tz(y)*nu(y)*cos(x)],base,{peint:c=>{c.fillStyle=peau;c.fillRect(-9,-1,18,8)}});
+  aj(16,()=>PI,(x,y)=>{const r=5.5+max(0,y-10)**2*.1;return [r*sin(x),13-y,r*.98*cos(x)]},peau);
+  // Bras : ils suivent l'axe de la manche portée
+  const haut=q.k.haut||q.k.tout,D=PIECES[haut&&PIECES[haut].manche&&PIECES[haut].base.M>=40?haut:'tshirt'],m=construire(PIECES[D===PIECES.tshirt?'tshirt':haut]?(D===PIECES.tshirt?'tshirt':haut):'tshirt',D.base).mancheG,ra=table([[0,5.5],[8,5],[24,4.1],[30,3.8],[54,2.6],[60,2.4],[64,3],[69,3.5],[73,3],[75.6,1.8],[77,.05]]);
+  const Lm=D.base.M,c0=y=>{const a=m.pos(0,y),b=m.pos(m.hw(y),y);return [(a[0]+b[0])/2,(a[1]+b[1])/2]},fin=c0(Lm-1),av=c0(Lm-5),dir=unit([fin[0]-av[0],fin[1]-av[1],0]),axe=y=>y<Lm-1?c0(y):[fin[0]+dir[0]*(y-Lm+1),fin[1]+dir[1]*(y-Lm+1)];
+  for(const s of [1,-1])aj(77,()=>PI,(x,y)=>{const a=axe(y),b=axe(y+.6),e=axe(max(0,y-.6)),t=unit([b[0]-e[0],b[1]-e[1],0]),r=ra(y),p=y>61?.72:1;return [s*(a[0]-r*p*cos(x)*t[1]),a[1]+r*p*cos(x)*t[0],-s*r*sin(x)]},peau);
+  q.main=axe(68);
+  const rj=table([[0,8.4],[10,8],[36,5.6],[45,5.4],[60,5],[78,3.5],[84,3.7]]);
+  for(const s of [1,-1]){aj(84,()=>PI,(x,y)=>{const r=rj(y);return [s*(8.6-y*.008)+r*sin(x),-64-y*q.jambe,r*cos(x)-y*.003]},peau,{peint:c=>{c.fillStyle=base;c.fillRect(-9,-1,18,17)}});boule(s*8.2,-sol+3.4,3.6,4.4,3.6,10.5,noir)}
+  // Tête et cheveux, agrandis chez l'enfant autour de la base du cou
+  const T=TETE_,t={tete:1};aj(T.H,()=>7.5*PI,(x,y)=>T.pos(x/7.5,y),peau,{...t,peint:c=>visage(c,peau)});for(const s of [1,-1])boule(s*7.4,20.4,.6,1.1,2.4,1.6,peau,t);
+  const couvert=q.k.tete||PIECES[haut]?.capuche,ch=MN.cheveux,dos=(g,H,creux)=>aj(H,y=>7.5*(PI-creux*max(0,min(1,(y-3.5)/3.5))),(x,y)=>T.pos(PI+x/7.5,y,g*min(1,.35+.65*sin(min(1,y/H)*PI)**.5)*(1-.6*max(0,y/H-.7)/.3)),noir,t);
+  if(ch==='afro'&&!couvert)boule(0,25.5,-1.8,12.6,11.6,11.4,noir,t);if(ch!=='rase')dos(.75,ch==='court'?14.5:15.5,1.12);if(ch==='chignon'&&!couvert)boule(0,36.4,-3,4.6,4.2,4.6,noir,t);
+  return l}
+function placeSur(k,z,q){                      // où porter l'article : [décalage, échelle]
+  const p=PIECES[k],H=S.t[k].H,adulte=!p.mes;
+  if(z==='bas')return [[0,-42,0],[.92,1,.92]];
+  if(z==='tete')return p.tete==='casquette'?[[0,34.8,.9],[.94,1,.98]]:p.tete==='visiere'?[[0,33.6,.9],[.9,1,.98]]:p.tete?[[0,35.2,.9],[.95,1,1.02]]:[[0,34.9,.6],[1.25,.72,1.44]];
+  if(z==='cou')return [[0,11.4,.4],[.95,.5,1.2]];
+  if(z==='devant')return [[0,k==='tablier'?-13:-43,0],[1,1,1]];
+  if(z==='dos')return [[0,-5,q.k.haut?-16-(p.boite?6:0):-12-(p.boite?6:0)],[-1,1,-1]];
+  if(z==='taille')return [[0,-42,q.k.haut?13.5:10],[.9,.9,1.1]];
+  if(z==='main'){const h=k==='sac'?24:p.anse[1]-3;return [[q.main[0]+1,q.main[1]-h+1,0],[1,1,1]]}
+  return [[0,0,0],[1,1,1]]}
+function epouser(v,bavette){                  // un tablier suit le tour du corps au lieu de rester presque plat
+  const b=bavette?table([[0,10.8],[14,13],[30,14.4],[85,14.8]]):()=>14.6,a=v.anse1?.pos;v.devant.pos=(x,y)=>{const q=x/19;return [22.8*sin(q),-y,b(y)*cos(q)]};if(a)v.anse1.pos=(x,y)=>{const p=a(x,y);return [p[0]*.92,p[1]*.86,p[2]*1.55+12]}}
+function libererMannequin(){const gl=G3.gl;if(gl)for(const x of MN.l){gl.deleteVertexArray(x.m.a);x.m.b.forEach(b=>gl.deleteBuffer(b));gl.deleteTexture(x.m.t)}MN.l=[]}
+function monterMannequin(){
+  libererMannequin();const gl=G3.gl,garde=[S.piece,G3.m,V],arme0=fantome;fantome=null;const P=personnes(S.ens),L=P.map(q=>q.ech<1?70:92);let x=-L.reduce((a,b)=>a+b,0)/2;MN.nb=P.length;MN.large=L.reduce((a,b)=>a+b,0);MN.haut=0;
+  P.forEach((q,i)=>{q.jambe=q.ech<.5?.55:q.ech<1?.86:1;const e=q.ech,ht=q.ech<.5?1.55:q.ech<1?1.22:1.07,X=x+L[i]/2;x+=L[i];const Y=-150+(68+82*q.jambe)*e;MN.haut=max(MN.haut,Y+(4.6+27*ht)*e+(MN.cheveux==='afro'||MN.cheveux==='chignon'?8*e*ht:4));
+    const met=(v,col,o,s,ech=e)=>{MN.l.push({v,col,o:[X+o[0]*ech,Y+o[1]*ech,o[2]*ech],s:s.map(a=>a*ech),m:G3.m[v.id]})},surTete=(o,s)=>[[o[0]*ht,4.6+(o[1]-8)*ht,o[2]*ht],s.map(a=>a*ht)];
+    const C=corpsHumain(q);V=Object.fromEntries(C.map(c=>[c.v.id,c.v]));G3.m={};S.piece='bonnet';monterSans();
+    for(const c of C){const k=min(24,256/max(2*c.v.HW,c.v.H))*(c.peint?2:1),cv=el('canvas',{width:max(2,Math.round(2*c.v.HW*k)),height:max(2,Math.round(c.v.H*k))}),d=cv.getContext('2d');d.scale(cv.width/2/c.v.HW,cv.height/c.v.H);d.translate(c.v.HW,0);d.fillStyle=c.col;d.fillRect(-c.v.HW,0,2*c.v.HW,c.v.H);c.peint?.(d);envoyer(G3.m[c.v.id],cv);met(c.v,c.col,...(c.tete?surTete([0,0,0],[1,1,1]):[[0,0,0],[1,1,1]]))}
+    for(const [z,k] of Object.entries(q.k)){S.piece=k;cleV='';G3.m={};const v=parties();if(z==='devant')epouser(v,k==='tablier');monterSans();const [o,s]=placeSur(k,z,q),enfant=!!PIECES[k].mes;
+      for(const id in v){texture(v[id]);let O=o,E=s;if(z==='tete'||z==='cou')[O,E]=surTete(o,s);if(id==='capuche'){O=[0,1.5,1];E=[1.02*ht,1.25*ht,1.08*ht]}
+        if(enfant)met(v[id],S.t[k].col,O.map(a=>a*e),E,1);else met(v[id],S.t[k].col,O,E)}}});
+  [S.piece,G3.m,V]=garde;fantome=arme0;cleV='';parties();G3.sale=true}
+function dessinerMannequin(){
+  const cv=MN.cv,gl=G3.gl,a=$('c3'),r=min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(!W||!H||!gl)return;
+  if(a.width!==W||a.height!==H){a.width=W;a.height=H}if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const tout=MN.cadre==='corps',D=tout?max((MN.haut+154)/.485,MN.large/(.49*W/H)):max(215,MN.large/(.5*W/H)),c=tout?[0,(MN.haut-150)/2,0]:[0,MN.haut-46,0],{M,e}=camera(W,H,{c,d:D},{lacet:MN.lacet,site:MN.site,zoom:1}),u=G3.u;
+  gl.viewport(0,0,W,H);gl.clearColor(...TOILE);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.X,0);gl.uniform1i(u.id,0);
+  for(const {v,col,o,s,m} of MN.l){const n=parseInt(col.slice(1),16),A=[];for(let i=0;i<3;i++)for(let j=0;j<4;j++)A.push(M[i*4+j]*s[i]);for(let j=0;j<4;j++)A.push(M[j]*o[0]+M[4+j]*o[1]+M[8+j]*o[2]+M[12+j]);
+    gl.uniformMatrix4fv(u.M,false,A);gl.uniform3f(u.oeil,(e[0]-o[0])/s[0],(e[1]-o[1])/s[1],(e[2]-o[2])/s[2]);gl.uniform3f(u.fond,(n>>16)/255,(n>>8&255)/255,(n&255)/255);gl.uniform2f(u.D,v.HW,v.H);gl.uniform2f(u.cou,...(v.cou||[0,0]));gl.bindTexture(gl.TEXTURE_2D,m.t);gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+  gl.bindVertexArray(null);const d=cv.getContext('2d');d.drawImage(a,0,0)}
+function animerMannequin(){cancelAnimationFrame(MN.raf);let t0=0;const pas=t=>{if(!MN.cv?.isConnected||!MN.cv.clientWidth||!G3.gl){libererMannequin();MN.cv=null;return}const dt=min(.05,(t-t0)/1000);t0=t;const b=MN.cv.getBoundingClientRect();
+    if(b.bottom>0&&b.top<innerHeight&&(MN.sale||MN.auto&&!CALME&&!MN.d)){if(MN.auto&&!CALME&&!MN.d)MN.lacet+=dt*.45;MN.sale=false;dessinerMannequin()}MN.raf=requestAnimationFrame(pas)};MN.raf=requestAnimationFrame(pas)}
+function mannequin(boite){                     // boite : où montrer le mannequin
+  cancelAnimationFrame(MN.raf);libererMannequin();MN.cv=null;boite.replaceChildren();const l=S.ens.filter(PORTE),non=S.ens.filter(k=>!PORTE(k));if(!l.length||!pret3D())return;
+  const cv=MN.cv=el('canvas',{className:'mannequin',tabIndex:0});cv.setAttribute('role','img');cv.setAttribute('aria-label','Ta création portée par un mannequin 3D. Flèches gauche et droite pour tourner.');
+  const refaire=()=>{monterMannequin();MN.sale=true},groupe=(nom,l,val,f)=>{const g=el('div',{className:'row',role:'group',ariaLabel:nom,style:'gap:6px'});g.append(el('span',{className:'lab',textContent:nom+' :',style:'min-width:74px'}),...l.map(([v,n,c])=>{const b=presse(el('button',{textContent:c?'':n,title:n,ariaLabel:n,onclick:()=>{g.querySelectorAll('button').forEach(x=>presse(x,x===b));f(v)}}),v===val);if(c){b.className='ton';b.style.background=c}return b}));return g};
+  const tourne=el('button',{textContent:MN.auto?'Arrêter la rotation':'Faire tourner',hidden:CALME,onclick:()=>{MN.auto=!MN.auto;tourne.textContent=MN.auto?'Arrêter la rotation':'Faire tourner'}});
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);MN.d=[e.clientX,e.clientY,MN.lacet,MN.site]};cv.onpointermove=e=>{if(!MN.d)return;MN.lacet=MN.d[2]-(e.clientX-MN.d[0])*.01;if(e.pointerType!=='touch')MN.site=max(-.15,min(.6,MN.d[3]+(e.clientY-MN.d[1])*.006));MN.sale=true};cv.onpointerup=cv.onpointercancel=()=>{MN.d=null};
+  cv.onkeydown=e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();MN.lacet+=s*.2;MN.sale=true}};
+  boite.append(el('h3',{textContent:'Porté sur un mannequin',style:'margin:0 0 4px'}),el('p',{className:'note',style:'margin:0 0 10px',textContent:'Glisse pour tourner. La silhouette est un repère : le tombé réel dépend de ta taille et du tissu.'}),el('div',{className:'porte'},cv,el('div',{className:'reglesM'},
+    groupe('Vue',[['corps','En entier'],['buste','De près']],MN.cadre,v=>{MN.cadre=v;MN.sale=true}),el('div',{className:'row',style:'gap:6px'},...[['Devant',0],['Dos',PI],['Côté',PI/2]].map(([n,a])=>el('button',{textContent:n,onclick:()=>{MN.auto=false;tourne.textContent='Faire tourner';MN.lacet=a;MN.site=.04;MN.sale=true}})),tourne),
+    groupe('Peau',PEAUX.map(([n,c])=>[c,n,c]),MN.peau,v=>{MN.peau=v;refaire()}),groupe('Cheveux',COIFFES,MN.cheveux,v=>{MN.cheveux=v;refaire()}),
+    ...(non.length?[el('p',{className:'note',textContent:`Ne se porte pas : ${non.map(k=>PIECES[k].nom.toLowerCase()).join(', ')}.`})]:[]))));
+  try{refaire();animerMannequin()}catch(x){console.error(x);libererMannequin();MN.cv=null;boite.replaceChildren()}}
+
 let d3=null,attente=null,avantT=0;
 function planifier(z){attente=z&&attente!=='tout'?new Set([...(attente||[]),...z.filter(Boolean)]):z?attente:'tout'}
 function boucle(ts){const dt=min(.05,(ts-avantT)/1000);avantT=ts;
@@ -963,7 +1091,7 @@ const deuxCouleurs=m=>m.couches?m.couches.some(q=>q.c.includes(2)):m.parts?.some
 const images=(m,L)=>m.couches?m.couches.flatMap(q=>images(MOTIFS[q.m],L*q.w/m.bb[2])):m.img&&!m.svg?[[m,L]]:[];   // images et leur largeur réelle, en cm
 const LIMITE=()=>`${CLIENT?'la taille maximale d\'impression':'le plateau de ta presse'} (${PLAQUE} × ${PLAQUE} cm)`;
 function avertir(t,p){                         // tout ce qui cloche pour un motif posé
-  const w=[];if(t.plein){const v=p[t.z],n=panneaux(t,v).length,f=fenetre(v);w.push(`${v.nom}, partie entière : ${n} pressages${f.trous.length?`. ${PIECES[t.p].poche?'La poche':'La patte de boutonnage'} reste vide`:''}. On voit parfois une fine ligne entre deux panneaux.`)}else{const m=MOTIFS[t.m],v=p[t.z],h=haut(t),a=t.r*PI/180,qui=`${m.nom} (${v.nom.toLowerCase()})`;
+  const w=[];if(t.plein){const v=p[t.z],n=panneaux(t,v).length,f=fenetre(v);w.push(`${v.nom}, partie entière : ${n} pressages${f.trous.length?`. ${PIECES[t.p].poche?'La poche':PIECES[t.p].zip?'La fermeture':PIECES[t.p].pocheT?'La poche':'La patte de boutonnage'} reste vide`:''}. On voit parfois une fine ligne entre deux panneaux.`)}else{const m=MOTIFS[t.m],v=p[t.z],h=haut(t),a=t.r*PI/180,qui=`${m.nom} (${v.nom.toLowerCase()})`;
     const co=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[t.x+i*t.w/2*cos(a)-j*h/2*sin(a),t.y+i*t.w/2*sin(a)+j*h/2*cos(a)]),xs=co.map(c=>c[0]),ys=co.map(c=>c[1]),x0=min(...xs),x1=max(...xs),y0=min(...ys),y1=max(...ys);
     const cou=v.cou&&y0<v.cou[1]&&x0<v.cou[0]&&x1>-v.cou[0]&&y0<v.cou[1]*max(0,1-(max(0,x0,-x1)/v.cou[0])**2)**.62;
     if(cou||co.some(([x,y])=>y<-.05||y>v.H+.05||abs(x)>v.hw(max(0,min(v.H,y)))+.05))w.push(`${qui} : dépasse une couture ou un bord. La partie qui dépasse ne se verra pas.`);
@@ -989,8 +1117,9 @@ function vetements(){
   $('aide1').textContent=seul?'Choisis l\'article que tu veux décorer.':'Choisis les articles de l\'ensemble, au moins deux. Tu passeras de l\'un à l\'autre pendant le placement, '+'et tout ira sur la même planche.';
   $('modes').replaceChildren(bouton('Un seul article',seul,()=>{S.mode='seul';S.ens=[S.ens.includes(S.piece)?S.piece:S.ens[0]||'hoodie'];maj()}),
     bouton('Un ensemble',!seul,()=>{if(!seul)return;S.mode='ensemble';if(S.ens.length<2)S.ens=ordre([...S.ens,S.ens[0]==='bonnet'?'hoodie':'bonnet']);maj()}));
-  $('vets').replaceChildren(...Object.entries(PIECES).map(([k,p])=>{const on=S.ens.includes(k),q=S.items.filter(t=>t.p===k).length;
-    return presse(el('button',{className:'vet',onclick:()=>{S.ens=seul?[k]:ordre(on?S.ens.filter(x=>x!==k):[...S.ens,k]);maj();$('vets').children[Object.keys(PIECES).indexOf(k)].focus()}},vues[k],el('strong',{textContent:p.nom}),el('small',{textContent:q?`${q} motif(s) déjà placé(s)`:p.photo})),on)}));
+  const carteV=k=>{const p=PIECES[k],on=S.ens.includes(k),q=S.items.filter(t=>t.p===k).length;
+    return presse(el('button',{className:'vet',onclick:()=>{S.ens=seul?[k]:ordre(on?S.ens.filter(x=>x!==k):[...S.ens,k]);maj();$('vets').querySelector(`[data-k=${k}]`).focus()}},vues[k],el('strong',{textContent:p.nom}),el('small',{textContent:q?`${q} motif(s) déjà placé(s)`:p.demande?'À confirmer':p.photo})),on)};
+  $('vets').replaceChildren(...GROUPES.flatMap(([n,ks])=>[el('h3',{className:'groupe',textContent:n,style:'grid-column:1/-1'}),...ks.map(k=>{const b=carteV(k);b.dataset.k=k;return b})]));
   precisions();
   $('suite').disabled=!seul&&n<2;for(const b of [...$('nav').children].slice(1))b.disabled=$('suite').disabled}
 // Tissus : règles de départ, à ajuster après les essais de pressage
@@ -1051,7 +1180,7 @@ function formulaires(){
       el('p',{className:'note',textContent:`Hauteur : ${dix(haut(t)).toLocaleString('fr-CA')} cm`}),el('div',{className:'row',style:'margin-top:8px'},el('button',{textContent:'Modifier ce motif',onclick:()=>editer(t.m,t)}),...(separable(t)?[el('button',{textContent:'Séparer',onclick:()=>separer(t)})]:[]),el('button',{textContent:'Retirer',onclick:()=>{retirer();maj()}}))]
       :arme?[...(m.img?[]:[champ('Couleur',S.c[0],v=>S.c[0]=v,{type:'color'}),...(deuxCouleurs(m)?[champ('Deuxième couleur',S.c[1],v=>S.c[1]=v,{type:'color'})]:[])]),el('div',{className:'row',style:'margin-top:8px'},el('button',{textContent:'Modifier ce motif',onclick:()=>editer(arme)}),
         ...(suppr?[el('button',{textContent:'Supprimer de la liste',disabled:employe(arme),title:employe(arme)?'Ce motif sert encore, ici ou dans un autre travail.':'',onclick:()=>{if(!confirm(`Supprimer « ${MOTIFS[arme].nom} » de ta liste ?`))return;delete MOTIFS[arme];delete S.perso[arme];delete S.imports[arme];VIGN.delete(arme);S.choix='adinkrahene';arme=null;biblio();maj();sauver()}})]:[]))]:[]));
-    $('mes').replaceChildren(champ('Couleur du tissu',s.col,v=>s.col=v,{type:'color'}),champ(PIECES[S.piece].pantalon?'Largeur aux hanches, à plat (cm)':'Largeur à plat (cm)',s.L,v=>s.L=v,{min:15,max:90}),champ('Hauteur (cm)',s.H,v=>s.H=v,{min:15,max:125}),
+    $('mes').replaceChildren(champ('Couleur du tissu',s.col,v=>s.col=v,{type:'color'}),champ(PIECES[S.piece].pantalon?'Largeur aux hanches, à plat (cm)':'Largeur à plat (cm)',s.L,v=>s.L=v,{min:10,max:90}),champ('Hauteur (cm)',s.H,v=>s.H=v,{min:4,max:160}),
       ...(s.M?[champ('Longueur de manche (cm)',s.M,v=>s.M=v,{min:10,max:80})]:[]),el('p',{className:'note',textContent:'Mesure ta vraie pièce à plat. '+PIECES[S.piece].note}))}
   if(CLIENT&&S.e===2&&P==='ajuste')reglagesClient(t);
   if(G)$('angles').replaceChildren(...Object.entries(PIECES).filter(([k])=>S.ens.length>1&&S.ens.includes(k)).map(([k,v])=>bouton(v.nom,k===S.piece,()=>{choisirPiece(k);maj()})),el('span',{style:'width:12px'}),
@@ -1140,19 +1269,19 @@ const PEINDRE={
  accord(){titre('Avant de commencer','Trois choses à savoir. C\'est court.');$('pas').replaceChildren(el('div',{className:'choix',style:'grid-template-columns:repeat(auto-fit,minmax(230px,1fr))'},...OUTIL.map(([a,b],i)=>el('div',{className:'carte',style:`margin:0;--i:${i*2}`},el('h3',{textContent:a}),el('p',{style:'margin:0',textContent:b})))),
    el('div',{className:'row',style:'margin-top:24px'},el('button',{className:'main',textContent:'J\'accepte et je commence',onclick:()=>{accepte.v=true;ecrire1('atcho-outil',SERVICE.outil);S.dem.outil=SERVICE.outil;versPas(suivant)}}),el('button',{className:'lienb',textContent:'Lire les conditions',onclick:conditions})))},
  vetement(){vues=photos();titre(AJOUT?'Quel article ajoutes-tu ?':'Que veux-tu transformer ?',AJOUT?'Tu garderas les mêmes motifs sous la main.':'Choisis-en un. Tu pourras en ajouter un autre à la fin.');
-   const l=Object.entries(PIECES).filter(([k])=>!AJOUT||!S.ens.includes(k)),carte=(([k,p],i)=>{const b=presse(el('button',{className:'vet',style:`--i:${i}`,onclick:()=>{$('pas').querySelectorAll('.vet').forEach(x=>presse(x,x===b));S.ens=ordre(AJOUT?[...S.ens,k]:[...S.ens.filter(x=>x!==S.piece),k]);AJOUT=false;S.mode=S.ens.length>1?'ensemble':'seul';choisirPiece(k);garder();setTimeout(()=>{if(P==='vetement')versPas('tissu')},CALME?0:320)}},vetImage(k),el('strong',{textContent:p.nom})),!AJOUT&&S.garde&&k===S.piece);return b});
-   $('pas').replaceChildren(...[['Vêtements',0],['Sacs, maison et cuisine',1]].flatMap(([n,o])=>{const q=l.filter(([,p])=>!!p.objet===!!o);return q.length?[el('h3',{className:'groupe',textContent:n}),el('div',{className:'choix'},...q.map(carte))]:[]}))},
+   const l=Object.entries(PIECES).filter(([k])=>!AJOUT||!S.ens.includes(k)),carte=(([k,p],i)=>{const b=presse(el('button',{className:'vet',style:`--i:${i}`,onclick:()=>{$('pas').querySelectorAll('.vet').forEach(x=>presse(x,x===b));S.ens=ordre(AJOUT?[...S.ens,k]:[...S.ens.filter(x=>x!==S.piece),k]);AJOUT=false;S.mode=S.ens.length>1?'ensemble':'seul';choisirPiece(k);garder();setTimeout(()=>{if(P==='vetement')versPas('tissu')},CALME?0:320)}},vetImage(k),el('strong',{textContent:p.nom}),...(p.demande?[el('small',{textContent:'À confirmer avec nous'})]:[])),!AJOUT&&S.garde&&k===S.piece);return b});
+   $('pas').replaceChildren(...GROUPES.flatMap(([n,ks])=>{const q=ks.flatMap(k=>l.filter(e=>e[0]===k));return q.length?[el('h3',{className:'groupe',textContent:n}),el('div',{className:'choix'},...q.map(carte))]:[]}))},
  tissu(){const s=S.t[S.piece],msg=el('div',{ariaLive:'polite'}),dit=f=>msg.replaceChildren(...(f&&f.etat!=='oui'?[el('p',{className:f.etat==='non'?'bloque':'warn',textContent:f.note})]:[]));titre('En quelle matière ?','C\'est écrit sur l\'étiquette cousue à l\'intérieur.','Sur l\'étiquette, cherche un pourcentage, comme « 80 % coton, 20 % polyester ». Dans ce cas, choisis « Coton et polyester ».');
    $('pas').replaceChildren(el('div',{className:'choix'},...Object.entries(TISSUS).map(([v,f],i)=>{const b=presse(el('button',{className:'tis '+f.etat,style:`--i:${i}`,onclick:()=>{s.tissu=v;$('pas').querySelectorAll('.tis').forEach(x=>presse(x,x===b));dit(f);garder();pied();if(f.etat==='oui')setTimeout(()=>{if(P==='tissu')versPas('couleur')},CALME?0:320);else msg.scrollIntoView({block:'center',behavior:CALME?'auto':'smooth'})}},f.nom,el('small',{textContent:v==='inconnu'?'On vérifiera ensemble':{oui:'Convient',essai:'Essai nécessaire',non:'Refusé'}[f.etat]})),s.tissu===v);return b})),msg);dit(TISSUS[s.tissu])},
- couleur(){const k=S.piece,s=S.t[k],im=el('div'),montre=()=>{vues[k]=photos([k])[k];im.replaceChildren(vetImage(k))},choix=v=>{s.col=v;montre();rangee();garder()},t=el('div',{className:'teintes'});titre('De quelle couleur, et quelle taille ?','La couleur sert à l\'aperçu. La taille nous aide à placer le motif.');
+ couleur(){const k=S.piece,s=S.t[k],im=el('div'),montre=()=>{vues[k]=photos([k])[k];im.replaceChildren(vetImage(k))},choix=v=>{s.col=v;montre();rangee();garder()},t=el('div',{className:'teintes'});titre('De quelle couleur, et quelle taille ?','La couleur sert à l\'aperçu. La taille nous aide à placer le motif.');const avis=PIECES[k].demande?[el('p',{className:'warn',textContent:`À confirmer. ${PIECES[k].demande}`})]:[];
    const libre=el('input',{type:'color',ariaLabel:'Autre couleur',onchange:()=>choix(libre.value)}),rangee=()=>{libre.value=s.col;t.replaceChildren(...TEINTES.map(([n,c])=>presse(el('button',{title:n,ariaLabel:n,style:`--c:${c}`,onclick:()=>{choix(c);t.children[TEINTES.findIndex(x=>x[1]===c)].focus()}}),s.col===c)),el('label',{},libre,'Autre'))};rangee();montre();
-   $('pas').replaceChildren(el('div',{className:'duo'},im,el('div',{},el('h3',{textContent:'Couleur',style:'margin:0'}),t,long(PIECES[k].objet?'Dimensions (facultatif)':'Taille sur l\'étiquette (facultatif)',s.taille,v=>s.taille=v,{max:20,ex:PIECES[k].objet?`${PIECES[k].base.L} × ${PIECES[k].base.H} cm`:'M, L, 10 ans…'}))))},
+   $('pas').replaceChildren(...avis,el('div',{className:'duo'},im,el('div',{},el('h3',{textContent:'Couleur',style:'margin:0'}),t,long(PIECES[k].objet?'Dimensions (facultatif)':'Taille sur l\'étiquette (facultatif)',s.taille,v=>s.taille=v,{max:20,ex:PIECES[k].objet?`${PIECES[k].base.L} × ${PIECES[k].base.H} cm`:'M, L, 10 ans…'}))))},
  motif(){S.par='reg';titre('Choisis un motif','Pars de la collection ou importe ton image. Tu pourras en ajouter d\'autres.','Pour ton image, un PNG sans fond donne le meilleur résultat. Une photo garde son rectangle. Plus l\'image est grande, plus l\'impression est nette.');biblio()},
  ou(){titre('Où veux-tu le mettre ?',`« ${MOTIFS[arme].nom} » est prêt. Choisis un endroit, couvre toute une partie, ou touche l\'article.`)},
  ajuste(){titre('Ajuste ton motif','Glisse-le sur l\'article, puis règle sa taille.');$('ptitre').firstChild.append(el('span',{className:'bul'},el('button',{textContent:'?',ariaLabel:'Revoir les explications',onclick:()=>visite('ajuste',VISITE,true)})))},
  recap(){AJOUT=false;vues=photos(S.ens);if(vues[S.ens[0]])S.vue=vues[S.ens[0]].toDataURL('image/webp',.85);const {non,note}=controles();titre('Voici ta création','Vérifie que tout est comme tu veux.');
    $('pas').replaceChildren(...non.map(x=>el('p',{className:'bloque'},...[x].flat())),...note.map(x=>el('p',{className:'warn'},...[x].flat())),el('div',{className:'choix',style:'grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:16px'},...S.ens.map((k,i)=>el('div',{className:'carte',style:`margin:0;--i:${i*2}`},vetImage(k),el('h3',{textContent:PIECES[k].nom}),el('p',{className:'note',textContent:[TISSUS[S.t[k].tissu]?.nom||'Matière non précisée',S.t[k].taille&&'taille '+S.t[k].taille].filter(Boolean).join(', ')}),el('ul',{style:'padding-left:20px'},...S.items.filter(t=>t.p===k).map(t=>el('li',{textContent:`${MOTIFS[t.m].nom} : ${NOMS[t.z].toLowerCase()}, ${mesure(t)}`}))),
-     el('div',{className:'row'},el('button',{textContent:'Modifier',onclick:()=>{choisirPiece(k);versPas('ajuste')}}),...(S.ens.length>1?[el('button',{textContent:'Retirer',onclick:()=>{S.ens=S.ens.filter(x=>x!==k);S.items=S.items.filter(t=>t.p!==k);choisirPiece(S.ens[0]);versPas('recap',{hist:true})}})]:[]))))));$('pas').querySelectorAll('.carte canvas').forEach(c=>c.style.cssText='width:100%;background:var(--toile);margin-bottom:10px')},
+     el('div',{className:'row'},el('button',{textContent:'Modifier',onclick:()=>{choisirPiece(k);versPas('ajuste')}}),...(S.ens.length>1?[el('button',{textContent:'Retirer',onclick:()=>{S.ens=S.ens.filter(x=>x!==k);S.items=S.items.filter(t=>t.p!==k);choisirPiece(S.ens[0]);versPas('recap',{hist:true})}})]:[]))))));$('pas').querySelectorAll('.carte canvas').forEach(c=>c.style.cssText='width:100%;background:var(--toile);margin-bottom:10px');const po=el('div',{className:'carte porteurC'});$('pas').querySelector('.choix').before(po);mannequin(po);if(!po.firstChild)po.remove()},
  contact(){const d=S.dem,f=(n,k,o)=>long(n,d[k],v=>{d[k]=v;verifier()},o);titre('Où peut-on te répondre ?','On te confirme le prix et la date avant de commencer.');$('pas').replaceChildren(el('div',{style:'max-width:560px'},f('Ton nom','nom',{auto:'name'}),f('Courriel, téléphone ou compte Instagram','contact',{max:120}),el('details',{},el('summary',{textContent:'Ajouter une date ou une précision'}),f('Date souhaitée','date',{type:'date',min:isoJour(new Date())}),f('Précisions','note',{lignes:3,max:1000}))))},
  regles(){const c=t=>el('label',{className:'coche'},el('input',{type:'checkbox',onchange:verifier}),t),tot=isoJour(ouvrables(SERVICE.delai[0])),d=S.dem.date;titre('On est d\'accord ?','Lis les règles du service, puis télécharge ta demande.');
    $('pas').replaceChildren(...(d&&d<tot?[el('p',{className:'warn',textContent:`Ta date souhaitée est très proche : le délai normal mène au ${new Date(tot+'T12:00').toLocaleDateString('fr-CA',{dateStyle:'long'})} au plus tôt.`})]:[]),el('div',{className:'carte'},el('ul',{style:'margin:4px 0;padding-left:20px'},...REGLES.map(t=>el('li',{textContent:t,style:'margin:6px 0'}))),studio()),el('div',{style:'margin-top:16px'},c(delaiTexte()),c('J\'ai lu les règles du service et je les accepte.')))},
@@ -1176,6 +1305,7 @@ function controles(){                         // problèmes de toute la demande 
   for(const k of S.ens){const f=TISSUS[S.t[k].tissu],n=PIECES[k].nom,ts=S.items.filter(t=>t.p===k);
     if(!f)non.push([`${n} : précise le tissu. `,el('button',{textContent:'Préciser',onclick:()=>CLIENT?(choisirPiece(k),versPas('tissu')):aller(1)})]);else if(f.etat==='non')non.push(`${n} : ${f.nom.toLowerCase()}. ${f.note}`);else if(f.etat==='essai')note.push(`${n} : ${f.nom.toLowerCase()}. ${f.note}`);
     if(!ts.length)non.push([`${n} : aucun motif placé. `,el('button',{textContent:'Ajouter un motif',onclick:()=>CLIENT?(choisirPiece(k),versPas('motif')):aller(2)})]);
+    if(PIECES[k].demande)note.push(`${n} : à confirmer. ${PIECES[k].demande}`);
     for(const t of ts)(tropGrand(t)?non:note).push(...avertir(t,b[k]))}
   return {non,note}}
 const construireTout=()=>Object.fromEntries(S.ens.map(k=>[k,construire(k,S.t[k])]));
@@ -1189,7 +1319,7 @@ $('agr').onclick=()=>agrandir(true);$('ferme').onclick=()=>{$('grand').close();a
 function aller(e){if(CLIENT)return versPas({1:'vetement',2:'ajuste',3:'recap'}[e]||'recap');ACC=false;$('e0').hidden=true;entete();lier=null;if(e>1&&!S.ens.length)e=1;S.e=e;arme=fantome=null;for(let i=1;i<5;i++)$('e'+i).hidden=i!==e;
   if(e===1)vues=photos();if(e===4)vues=photos(S.ens);if(e===2&&!S.ens.includes(S.piece))choisirPiece(S.ens[0]);
   $('nav').replaceChildren(...ETAPES.map((n,i)=>{const b=el('button',{textContent:`${i+1}. ${n}`,onclick:()=>aller(i+1)});if(i+1===e)b.setAttribute('aria-current','step');return b}));
-  $('prog').textContent='';G3.zoom=1;G3.dessus=false;maj();scrollTo(0,0)}
+  $('prog').textContent='';G3.zoom=1;G3.dessus=false;maj();if(e===3)mannequin($('porteur'));scrollTo(0,0)}
 $('pause').onclick=()=>{G3.auto=!G3.auto;G3.repos=0;formulaires()};
 document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>aller(+b.dataset.e));
 $('suite').onclick=()=>aller(2);
