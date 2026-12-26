@@ -19,7 +19,7 @@ Tous permettent l'usage commercial sans mention obligatoire. Licences relevées 
 Source : https://commons.wikimedia.org/wiki/Category:SVG_Adinkra_symbols
 Attention : dans cette catégorie, beaucoup d'autres fichiers sont en CC BY-SA 4.0 (mention et partage à l'identique obligatoires).
 
-Les 120 autres motifs de l'atelier sont dessinés pour ce projet, dans `atelier.html`.
+Les 133 autres motifs de l'atelier sont dessinés pour ce projet, dans `atelier.html`.
 Ceux qui portent un nom de pays, de peuple ou de tissu (bogolan, kente, ndébélé, kuba, wax, berbère, etc.) sont des dessins inspirés de ces styles, pas des motifs traditionnels authentiques : ne pas les vendre comme tels.
 
 Les motifs ajoutés avec « Chercher en ligne » gardent leur licence et leur source.

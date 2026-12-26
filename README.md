@@ -14,7 +14,8 @@ Aucune coordonnée n'est écrite dans le code. Elles viennent des variables du d
 |---|---|
 | `ATCHO_ENTREPRISE` | Nom légal de l'entreprise |
 | `ATCHO_NEQ` | Numéro d'entreprise du Québec |
-| `ATCHO_ADRESSE` | Adresse à afficher |
+| `ATCHO_ADRESSE` | Adresse légale de l'entreprise |
+| `ATCHO_STUDIO` | Adresse du studio, où le client dépose son article. Vide : « On te donne l'adresse quand on confirme ta demande » |
 | `ATCHO_COURRIEL` | Courriel qui reçoit les demandes |
 | `ATCHO_TELEPHONE` | Téléphone |
 | `ATCHO_RESEAU` | Compte de réseau social |

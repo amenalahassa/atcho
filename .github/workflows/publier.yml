@@ -24,6 +24,7 @@ jobs:
           ATCHO_ENTREPRISE: ${{ vars.ATCHO_ENTREPRISE }}
           ATCHO_NEQ: ${{ vars.ATCHO_NEQ }}
           ATCHO_ADRESSE: ${{ vars.ATCHO_ADRESSE }}
+          ATCHO_STUDIO: ${{ vars.ATCHO_STUDIO }}
           ATCHO_COURRIEL: ${{ vars.ATCHO_COURRIEL }}
           ATCHO_TELEPHONE: ${{ vars.ATCHO_TELEPHONE }}
           ATCHO_RESEAU: ${{ vars.ATCHO_RESEAU }}

@@ -6,7 +6,7 @@ Usage : python -I remplir.py index.html sortie/index.html
 """
 import json, os, sys
 
-CHAMPS = ('ENTREPRISE', 'NEQ', 'ADRESSE', 'COURRIEL', 'TELEPHONE', 'RESEAU', 'REPRESENTANT')
+CHAMPS = ('ENTREPRISE', 'NEQ', 'ADRESSE', 'STUDIO', 'COURRIEL', 'TELEPHONE', 'RESEAU', 'REPRESENTANT')
 VIDE = '<script type="application/json" id="config">{}</script>'
 
 page = open(sys.argv[1], encoding='utf-8').read()
