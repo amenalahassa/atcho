@@ -1,0 +1,46 @@
+# Publie le site et y place les coordonnées tirées des variables du dépôt :
+# Settings > Secrets and variables > Actions > Variables.
+# Après avoir changé une variable : Actions > Publier le site > Run workflow.
+# Seules des actions officielles de GitHub sont utilisées, figées à une version exacte.
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Placer les coordonnées
+        env:
+          ATCHO_ENTREPRISE: ${{ vars.ATCHO_ENTREPRISE }}
+          ATCHO_NEQ: ${{ vars.ATCHO_NEQ }}
+          ATCHO_ADRESSE: ${{ vars.ATCHO_ADRESSE }}
+          ATCHO_COURRIEL: ${{ vars.ATCHO_COURRIEL }}
+          ATCHO_TELEPHONE: ${{ vars.ATCHO_TELEPHONE }}
+          ATCHO_RESEAU: ${{ vars.ATCHO_RESEAU }}
+          ATCHO_REPRESENTANT: ${{ vars.ATCHO_REPRESENTANT }}
+        run: |
+          python3 -I .github/remplir.py index.html _site/index.html
+          cp LICENCES.md _site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+  publier:
+    needs: preparer
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
