@@ -105,7 +105,7 @@ summary{cursor:pointer;margin:14px 0 6px;color:var(--lien);font-weight:600}
 [data-pas=ajuste] #mini{position:absolute;top:1px;left:1px;width:172px;background:var(--carte);border-right:1px solid var(--ligne);border-bottom:1px solid var(--ligne);border-radius:4px 0 4px 0}[data-pas=ajuste] #mini #c3{height:164px;border:0}[data-pas=ajuste] #mini .petit{margin:0;gap:4px;padding:4px;flex-wrap:nowrap}[data-pas=ajuste] #mini .petit button{flex:1;padding:4px 6px;min-height:32px;font-size:13px}[data-pas=ajuste] #mini #w0 p{margin:4px;font-size:13px}
 [data-pas=ou] #props,[data-pas=ou] #info,[data-pas=ou] #outils,[data-pas=ou] #pieces,[data-pas=ajuste] #ou{display:none}
 [data-pas=ou] #ou .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px!important}[data-pas=ou] #ou button{min-height:56px;font-size:16px!important;border:2px solid var(--noir);animation:monte .3s both}[data-pas=ou] #ou button:hover{background:var(--jaune)}
-.dist{margin:0 0 18px;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:10px 0 12px}.reg{margin:0 0 18px}.reg label{display:flex;justify-content:space-between;margin:0;font-weight:600}.reg input[type=range]{accent-color:var(--noir);height:44px;padding:0;border:0;background:none}
+.dist.dim+.dist{margin-top:-18px;border-top:0}.dist.dim{padding-bottom:4px}.dist{margin:0 0 18px;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:10px 0 12px}.reg{margin:0 0 18px}.reg label{display:flex;justify-content:space-between;margin:0;font-weight:600}.reg input[type=range]{accent-color:var(--noir);height:44px;padding:0;border:0;background:none}
 .bul{position:relative;display:inline-block;font-weight:400}.bul>button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;margin-left:8px;font-size:16px;line-height:1;background:var(--jaune);border:2px solid var(--noir)}.bul>span{position:absolute;z-index:8;top:36px;left:0;width:min(270px,72vw);background:var(--noir);color:var(--blanc);padding:12px 14px;border-radius:4px;font-size:15px;line-height:1.45;animation:pop .18s both}.bul.dr>span{left:auto;right:0}.bul>span b,.bul>span i{display:block;font-style:normal}.bul>span i+i{margin-top:8px}
 .tisc{position:relative;display:grid}.tisc .tis{padding-right:52px}.tisc>.bul{position:absolute;top:10px;right:10px}.tisc>.bul>button{margin:0;width:32px;height:32px;color:var(--noir)}.choix>:has(.bul>span:not([hidden])){z-index:9}
 #essai,.vrais{width:min(1040px,96vw);max-height:96vh}.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}.reels button{padding:0 0 8px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;font-size:15px;line-height:1.25}.reels img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--toile)}.reels button[aria-pressed=true]{outline:3px solid var(--bleu);outline-offset:2px}.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:46vh;overflow:auto;margin-top:10px;padding:4px}.minis button{padding:6px;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px}.minis canvas{width:100%}.essaig{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}#essaic{display:block;margin:0 auto;max-width:100%;border:1px solid var(--ligne);border-radius:4px;touch-action:none;cursor:grab}@media(max-width:820px){.essaig{grid-template-columns:minmax(0,1fr);gap:14px}#essai{padding:14px}}
@@ -266,7 +266,7 @@ function masque(x,y,w,h,g){                   // un masque dessiné dans un cadr
    p(`M36 ${Y+54}Q50 ${Y+44} 64 ${Y+54}Q50 ${Y+68} 36 ${Y+54}Z`,RG),p(`M36 ${Y+54}H64`,1,3.6),p(rep(3,i=>`M${22+i*3} ${Y+18+i*11}H${33+i}M${78-i*3} ${Y+18+i*11}H${67-i}`),2,4),p(rep(3,i=>rond(50,Y+76+i*8,2.6)),2),p(F,1,5)]}
 const tapisM=(x,y,w,h)=>[{d:cadreR(x,y,w,h),c:2},{d:cadreR(x,y,w,16)+cadreR(x,y+h-16,w,16),c:OR},{d:rep(6,i=>pol(x+i*w/6,y+16,x+(i+.5)*w/6,y+3,x+(i+1)*w/6,y+16)+pol(x+i*w/6,y+h-16,x+(i+.5)*w/6,y+h-3,x+(i+1)*w/6,y+h-16)),c:1},{d:cadreR(x,y+30,w,8)+cadreR(x,y+h-38,w,8),c:BR},{d:los(x+w/2,y+h/2,w*.42,h*.2),c:JA},{d:los(x+w/2,y+h/2,w*.26,h*.125),c:1},{d:rond(x+w/2,y+h/2,5),c:2},{d:rep(4,i=>rond(i%2?x+w-8:x+8,i<2?y+50:y+h-50,3.4)),c:RG},{d:cadreR(x,y,w,h)+rep(7,i=>`M${x+3+i*(w-6)/6} ${y}v-10M${x+3+i*(w-6)/6} ${y+h}v10`),s:3,r:1,c:1}];
 const plume=(x,y,s)=>[{d:`M${x} ${y-44}Q${x+14} ${y-10} ${x} ${y+34}Q${x-14} ${y-10} ${x} ${y-44}Z`,c:OR},{d:`M${x} ${y-14}Q${x+10} ${y} ${x} ${y+34}Q${x-10} ${y} ${x} ${y-14}Z`,c:BR},{d:`M${x} ${y-44}Q${x+14} ${y-10} ${x} ${y+34}Q${x-14} ${y-10} ${x} ${y-44}ZM${x} ${y-30}V${y+50}M${x} ${y}l7 -9M${x} ${y}l-7 -9M${x} ${y+14}l7 -9M${x} ${y+14}l-7 -9`,s:2.8,r:1,c:1},{d:rond(x,y+54,4.5),c:JA}];
-const CATS={couleur:'Grands motifs en couleurs',adinkra:'Adinkra',frise:'Bandes et frises',geo:'Géométrique',tissu:'Inspiré des tissus',animal:'Animaux',nature:'Nature',objet:'Objets et symboles',blague:'Blagues',quebec:'Québec',fete:'Fêtes',general:'Un peu de tout',perso:'Mes motifs',import:'Motifs importés'};
+const CATS={couleur:'Grands motifs en couleurs',adinkra:'Adinkra',frise:'Bandes et frises',coin:'Coins, cols et panneaux',geo:'Géométrique',tissu:'Inspiré des tissus',animal:'Animaux',nature:'Nature',objet:'Objets et symboles',blague:'Blagues',quebec:'Québec',fete:'Fêtes',general:'Un peu de tout',perso:'Mes motifs',import:'Motifs importés'};
 const MAISON=[
  /* Grands motifs en couleurs : c vaut 1, 2 ou une couleur fixe ; cm : couleurs 1 et 2 de départ ; bord:0 : se répète sans joint */
  {cat:'couleur',id:'ndebele-bande',nom:'Bande ndébélé, œil et chevrons',cm:NB,vb:[300,92],parts:[{d:cadreR(0,0,300,92),c:1},{d:bord(300,5,87),s:3,c:2},
@@ -679,6 +679,21 @@ const MAISON=[
   {cat:'general',id:'bouquet',nom:'Fleurs des champs',cm:['#C2257A','#1E8A4C'],vb:[140,160],parts:[tr('M70 154Q66 100 70 44M70 154Q50 110 32 76M70 154Q92 110 110 74M58 116Q44 116 36 106M82 116Q98 116 104 106',4.6,2),...[[70,34,1,26],[30,64,OR,21],[112,62,BL,21]].flatMap(([x,y,c,R])=>[pl(fleur(x,y,4,R,R*.36,8),c),pl(rond(x,y,R*.28),JA)])]}
   ]})()
 ];
+/* Coins, panneaux, poignet et col : composés avec les motifs ci-dessus, d'abord dessinés pour une veste en maille */
+MAISON.push(...(()=>{const de=id=>MAISON.find(m=>m.id===id).parts,BC=['#33241B','#EFE4CD'],met=(l,s,x,y,k)=>l.map(p=>({...p,t:[s,0,0,s,x,y],...(k?{k:pol(...k.map((v,i)=>(v-(i%2?y:x))/s))}:{})}));
+  const fleur=(x,y,h)=>met(de('protee'),h/146,x-70*h/146,y-148*h/146),W=256,T=[18,6,6,338,250,338],dedans=T.map((v,i)=>v+((i%2?227.3:91.3)-v)*.09),tour={d:pol(...T),s:7.6,r:1,c:1};
+  const paire=(id,nom,parts,vb,o={})=>[['g','gauche',parts],['d','droite',parts.map(p=>{const [a,b,c,d,e,f]=p.t||[1,0,0,1,0,0];return {...p,t:[-a,b,-c,d,vb[0]-e,f]}})]].map(([k,n,l])=>({cat:'coin',id:`${id}-${k}`,nom:`${nom}, ${n}`,cm:BC,vb,parts:l,...o}));
+  const [ax,ay,bx,by]=[36,68,202,302],L=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/L,uy=(by-ay)/L,pt=(u,v)=>[ax+ux*u-uy*v,ay+uy*u+ux*v],Q=L/10;
+  const bandes=[];let y=38;for(const [id,h,vh,pas] of [['dents',32,40,192],['zigzag',40,36,184],['croix-frise',32,34,192],['losanges',44,34,192],['zigzag',40,36,184],['triangles',48,40,192]]){for(let x=2;x<W;x+=pas*h/vh)bandes.push(...met(de(id),h/vh,x,y,dedans));y+=h+6}
+  const reseau=(x0,y0,u)=>rep(8,i=>rep(8,j=>los(x0+i*u,y0+j*u,.453*u)+los(x0+i*u,y0+j*u,.234*u)));
+  return [...paire('coin-protee','Coin aux protées',[tour,...fleur(80,318,112),...fleur(48,190,54),{d:'M'+Array.from({length:21},(_,i)=>pt(i*Q/2,i%2?-7.6:7.6).join(' ')).join('L'),s:4,c:1},{d:rep(10,i=>rond(...pt((i+.5)*Q,9.2),3)),c:2}],[W,344],{org:'Afrique du Sud'}),
+   ...paire('coin-bandes','Coin à bandes',[...bandes,tour],[W,344]),
+   ...paire('coin-kuba','Coin kuba',[{d:reseau(22,26,48),s:3.3,c:1,k:pol(...dedans)},{d:reseau(-2,2,48),s:3.3,c:2,k:pol(...dedans)},tour],[W,344],{org:'RD Congo'}),
+   ...paire('col-protee','Col de protées',[[104,240],[55,193],[36,130],[36,62]].flatMap(([x,y])=>fleur(x,y,56)),[142,246],{org:'Afrique du Sud'}),
+   {cat:'coin',id:'panneau-bogolan',nom:'Panneau bogolan',cm:BC,org:'Mali',vb:[128,328],parts:[{d:'M4 4V324M34 4V324M94 4V324M124 4V324',s:4,c:1},{d:rep(16,i=>`M11 ${16+i*19.5}H27M19 ${8+i*19.5}V${24+i*19.5}M101 ${16+i*19.5}H117M109 ${8+i*19.5}V${24+i*19.5}`),s:3.4,c:1},{d:'M44 6'+rep(10,i=>`L84 ${22+i*32}L44 ${Math.min(322,38+i*32)}`),s:5,c:1},{d:rep(10,i=>rond(50,22+i*32,4)+(i<9?rond(78,38+i*32,4):'')),c:2}]},
+   {cat:'coin',id:'panneau-kuba',nom:'Panneau kuba',cm:BC,org:'RD Congo',vb:[128,384],parts:[[32,1],[0,2]].map(([o,c])=>({d:reseau(o,o,64),s:4.4,c,k:cadreR(0,0,128,384)}))},
+   {cat:'coin',id:'panneau-imigongo',nom:'Panneau imigongo',cm:['#33241B','#A34A26'],org:'Rwanda',vb:[130,450],parts:[1,2].map(c=>({k:cadreR(0,0,130,450),d:rep(7,i=>i%2===c-1?`M${i*22-22} -10`+rep(16,j=>`L${i*22-22+(j%2?0:24)} ${20+j*30}`)+rep(16,j=>`L${i*22-11+(j%2?24:0)} ${470-j*30}`)+`L${i*22-11} -10Z`:''),c}))},
+   {cat:'coin',id:'cauris-poignet',nom:'Cauris, tour de poignet',cm:BC,org:'Ouest, plusieurs pays',vb:[144,36],parts:[{d:rep(6,i=>rond(i*24+12,18,9.5,15)+petale(i*24+12,30,0,24,2.6,-Math.PI/2)),e:1,c:1}]}]})());
 /* ---------- Origines : pays et région ---------- */
 const A_PART=['couleur','fete','quebec','blague','general'],FETES={valentin:'Saint-Valentin',noel:'Noël',an:'Nouvel An',jean:'Saint-Jean',grace:'Action de grâce',halloween:'Halloween'};   // rayons gardés à part, même en triant par pays
 const REGIONS={'Ghana':'Afrique de l\'Ouest','Mali':'Afrique de l\'Ouest','Nigeria':'Afrique de l\'Ouest','Niger':'Afrique de l\'Ouest','Burkina Faso':'Afrique de l\'Ouest','Côte d\'Ivoire':'Afrique de l\'Ouest','Sénégal':'Afrique de l\'Ouest',
@@ -835,19 +850,20 @@ function construire(nom,t){                    // t : mesures réelles à plat
       return [s*((1-k)*A*sin(q)+k*(cx+a*sin(h))),-y,f*((1-k)*A*r*cos(q)+k*a*cos(h))]};
     for(const [id,s,f] of [['avantG',1,1],['avantD',-1,1],['arriereG',1,-1],['arriereD',-1,-1]])mettre(id,t.H,hw,jambe(s,f),{bandes:[[0,5*ey],[(D.basJ||97)*ey,t.H]],mauvais:[[-99,-9,198,9+5*ey,'La taille est élastique : à éviter.'],[-99,(D.basJ||97)*ey,198,99,D.basJ?'L\'ourlet du bas est cousu : à éviter.':'Le bas de jambe est épais et extensible : à éviter.']]});
     return out}
-  const T=table(D.corps),ro=table([[0,.75],[4.5,.36],[12,.5],[30,.6],[72,.62]]),hw=y=>T(y/ey)*ex;
+  const T=table(D.corps),ro=table([[0,.75],[4.5,.34],[12,.4],[20,.44],[32,.56],[72,.6]]),hw=y=>T(y/ey)*ex;
   const corps=(x,y,s)=>{const w=hw(y),r=ro(y/ey),A=4*w/perim(r),q=angle(x/w,r);return [s*A*sin(q),-y,s*A*r*cos(q)]};
   const bas=[-99,D.ourlet*ey,198,99,D.epais?'Le bord-côte du bas est épais et extensible : à éviter.':'L\'ourlet du bas est cousu : à éviter.'];
   mettre('devant',t.H,hw,(x,y)=>corps(x,y,1),{cou:[9.5*ex,D.col*ey],bandes:[[D.ourlet*ey,t.H]],mauvais:[bas,...(D.boutons?[[-2*ex,-9,4*ex,D.patte?9+D.patte*ey:199,D.zip?'La fermeture éclair passe ici : le motif doit rester à côté.':'La patte de boutonnage a des coutures et des boutons : le motif y collerait mal.']]:[]),...(D.poche?[[-18*ex,43*ey,36*ex,22*ey,'La poche a des coutures épaisses : le transfert risque de mal coller.']]:[]),...(D.pocheT?[[4.5*ex,18*ey,11*ex,13*ey,'La poche a des coutures : le motif risque de mal coller.']]:[])],
     trait:D.poche||D.boutons||D.pocheT?new Path2D((D.poche?'M-12 43H12L18 53V65H-18V53Z':'')+(D.pocheT?'M4.5 18H15.5V29L10 31L4.5 29ZM4.5 20H15.5':'')+(D.zip?`M-.9 2V${D.patte||D.base.H}M.9 2V${D.patte||D.base.H}M0 2V${D.patte||D.base.H}`:D.patte?`M-1.7 5V${D.patte}H1.7V5`+rep(3,i=>rond(0,10+i*4.5,.5)):D.boutons?`M-1.7 5V${D.base.H}M1.7 5V${D.base.H}`+rep(7,i=>rond(0,11+i*(D.base.H-20)/6,.55)):'')):null,ech:[ex,ey]});
   mettre('dos',t.H,hw,(x,y)=>corps(x,y,-1),{cou:[9.5*ex,2*ey],bandes:[[D.ourlet*ey,t.H]],mauvais:[bas]});
   // Manche : tube qui part de l'épaule, tourne vers le bas, puis descend
-  if(!D.sansManche){const TM=table(D.manche),em=t.M/B.M,mh=y=>TM(y/em)*ex,ax=[[12.5*ex,-10.6*ey]],pas=.5,ta=table([[0,.16],[6,.3],[14,.95],[22,1.2],[62,1.27]]),al=v=>ta(v);
+  if(!D.sansManche){const TM=table(D.manche),em=t.M/B.M,mh=y=>TM(y/em)*ex,ax=[[.74*hw(13*ey),-13*ey]],pas=.5,ta=table([[0,.02],[4,.22],[14,.88],[22,1.12],[62,1.24]]),al=v=>ta(v),
+    plat=table([[0,.36],[8,.56],[18,.86],[26,1]]),axes=y=>{const f=plat(y),b=2*mh(y)/perim(f);return [b,b*f]};   // plate à l'emmanchure, ronde plus bas : elle ne cache pas la poitrine
   let av=0;ax[0].push(al(0));              // on avance selon la longueur du dessus du bras, celle qu'on mesure
-  for(let v=0;v<t.M+1;v+=pas){const p=ax[ax.length-1],g=al(av),d=pas/(1+mh(v)/PI*(al(av+.2)-g)*5);av+=d;ax.push([p[0]+cos(g)*d,p[1]-sin(g)*d,al(av)])}
-  const manche=s=>(x,y)=>{const i=min(ax.length-2,y/pas|0),k=y/pas-i,g=ax[i][2]+(ax[i+1][2]-ax[i][2])*k,r=mh(y)/PI,q=x/r;
+  for(let v=0;v<t.M+1;v+=pas){const p=ax[ax.length-1],g=al(av),d=pas/(1+axes(v)[0]*(al(av+.2)-g)*5);av+=d;ax.push([p[0]+cos(g)*d,p[1]-sin(g)*d,al(av)])}
+  const manche=s=>(x,y)=>{const i=min(ax.length-2,y/pas|0),k=y/pas-i,g=ax[i][2]+(ax[i+1][2]-ax[i][2])*k,[r,e]=axes(y),u=2*x/mh(y),q=abs(u)<=1?Math.sign(u)*(PI/2-angle(1-abs(u),e/r)):Math.sign(u)*(PI/2+angle(abs(u)-1,e/r));
     const X=ax[i][0]+(ax[i+1][0]-ax[i][0])*k,Y=ax[i][1]+(ax[i+1][1]-ax[i][1])*k;
-    return [s*(X+r*cos(q)*sin(g)),Y+r*cos(q)*cos(g),-s*r*sin(q)]};
+    return [s*(X+r*cos(q)*sin(g)),Y+r*cos(q)*cos(g),-s*e*sin(q)]};
   for(const [id,s] of [['mancheG',1],['mancheD',-1]])mettre(id,t.M,mh,manche(s),{manche:true,bandes:[[D.poignet*em,t.M]],
     mauvais:[[-99,D.poignet*em,198,99,D.court?'Le bas de la manche est cousu : à éviter.':'Le poignet est épais et cousu : à éviter.'],[-99,0,198,4,'Tout en haut, le motif passe sous la couture d\'épaule.']]});}
   if(D.capuche){
@@ -928,7 +944,6 @@ const accorder=t=>{const j=jumeau(t);if(j)for(const k of ['w','r','esp','c1','c2
 
 /* Modèles : des points de départ complets, à modifier */
 const MODELES=[
- {nom:'Hoodie kente',p:'hoodie',col:'#a9abb0',fond:'#0E7FD6',i:[['kente-tapis','mancheG',0,31,11,1],['kente-tapis','mancheD',0,31,11,1],['kente-tapis','capuche',0,17,11,1],['kente-arche','devant',0,24,30],['kente-arche','dos',0,34,34]]},
  {nom:'Sac aux masques',p:'sac',col:'#f1ece2',fond:'#E01E1A',i:[['masques','devant',0,22,32]]},
  {nom:'Polo ndébélé',p:'polo',col:'#17171a',fond:'#F7C315',i:[['ndebele-bande','devant',0,38,36],['ndebele-triangles','devant',0,60,37],['ndebele-triangles','mancheG',0,13,18],['ndebele-triangles','mancheD',0,13,18]]},
  {nom:'Robe aux cases',p:'robe',col:'#17171a',fond:'#FDFBF5',i:[['cases-symboles','devant',0,30,24],['cases-visages','devant',0,62,24],['ndebele-triangles','devant',0,84,36]]},
@@ -1072,6 +1087,16 @@ function formDistances(t){                    // les mêmes distances, à lire o
     c('Au milieu, en largeur (− : à gauche)','mx',n=>[n,t.y]),c('Au milieu, en hauteur (− : plus haut)','my',n=>[t.x,mil+n]),
     el('div',{className:'row',style:'margin-top:8px'},...[['Centrer en largeur',()=>t.x=0],['Centrer en hauteur',()=>t.y=mil]].map(([n,f])=>el('button',{textContent:n,onclick:()=>{f();montrer(t.z,t.x,t.y);maj()}}))),
     el('p',{className:'note',textContent:`Trait fort tous les 5 cm. En rouge : le milieu. Mesure sur l'article posé à plat, en le regardant.`}))]}
+function etiquette(c,t,v,k){                  // largeur × hauteur du motif choisi, juste sous son cadre
+  const n=`${cm(t.w)} × ${cm(haut(t))} cm`,a=t.r*PI/180,h=haut(t),L=(abs(t.w*cos(a))+abs(h*sin(a)))/2,H=(abs(t.w*sin(a))+abs(h*cos(a)))/2;
+  c.save();c.font=`600 ${13/k}px "Segoe UI",sans-serif`;c.textAlign='center';c.textBaseline='middle';const w=c.measureText(n).width+12/k,e=21/k,g=13/k;
+  const x=GR()?t.x-w/2-9/k:t.x,X=min(v.HW-w/2,max(-v.HW+w/2,x)),y=t.y+H+g+e/2,Y=y+e/2>v.H?max(e/2,t.y-H-g-e/2):y;
+  c.fillStyle='#0E7FD6';c.fillRect(X-w/2,Y-e/2,w,e);c.fillStyle='#fff';c.fillText(n,X,Y+.5/k);c.restore()}
+function formDim(t){                          // largeur et hauteur du motif : changer l'une ajuste l'autre
+  const q=()=>haut(t)/t.w,M=largMax(t.m),m=t.plein?4:1,I=(nom,lit,ecrit,a,b)=>{const i=el('input',{type:'number',step:.1,min:dix(a),max:dix(b),value:dix(lit())});return {i,lit,ecrit,a:dix(a),b:dix(b),l:el('label',{},nom,i)}};
+  const l=[I('Largeur (cm)',()=>t.w,n=>t.w=n,m,M),I('Hauteur (cm)',()=>haut(t),n=>t.w=min(M,max(m,n/q())),m*q(),M*q())];
+  for(const x of l){x.i.oninput=()=>{const n=x.i.valueAsNumber;if(!Number.isFinite(n))return;const ok=n>=x.a&&n<=x.b;x.i.setCustomValidity(ok?'':`Entre ${cm(x.a)} et ${cm(x.b)} cm`);if(!ok)return;x.ecrit(n);accorder(t);for(const y of l)if(y!==x){y.i.value=dix(y.lit());y.i.setCustomValidity('')}maj(true)};x.i.onchange=()=>formulaires()}
+  return el('div',{className:'dist dim'},el('p',{className:'lab',textContent:t.plein?'Dimensions du motif répété':'Dimensions du motif'}),...l.map(x=>x.l),el('p',{className:'note',textContent:`Les proportions sont gardées. Maximum : ${cm(M)} × ${cm(M*q())} cm.`}))}
 function scene(){
   const v=parties()[S.z],cv=$('stage'),r=devicePixelRatio||1,W=cv.clientWidth,mg=22,col=S.t[S.piece].col,ma=P==='ajuste'&&!G?$('mini'):null,ml=ma&&W>=520?ma.offsetWidth:0,mt=ma&&!ml?ma.offsetHeight:0,Wu=W-ml;if(!W)return;
   const H=max(ma?ma.offsetHeight+20:0,min(600,max(260,Wu*.95),v.H*(Wu-2*mg)/(2*v.HW)+2*mg+34)+mt);cv.style.height=H+'px';cv.width=W*r;cv.height=H*r;
@@ -1086,7 +1111,7 @@ function scene(){
   if(rep)c.fillText(rep,0,-7/K);
   if(lier)for(const t of surZone(S.z))if(lier.has(t.id)){const h=haut(t);c.save();c.translate(t.x,t.y);c.rotate(t.r*PI/180);c.setLineDash([6/K,4/K]);c.strokeStyle='#0E7FD6';c.lineWidth=2.5/K;c.strokeRect(-t.w/2,-h/2,t.w,h);c.restore()}
   const t=lier?null:sel();if(t&&t.z===S.z&&!t.plein){const h=haut(t);c.save();c.translate(t.x,t.y);c.rotate(t.r*PI/180);c.strokeStyle=c.fillStyle='#0E7FD6';c.lineWidth=2/K;c.strokeRect(-t.w/2,-h/2,t.w,h);const q=14/K;c.fillRect(t.w/2-q/2,h/2-q/2,q,q);c.restore()}
-  const u=fantome?.z===S.z?fantome:t;if(GR()&&u&&u.z===S.z&&!u.plein)cotes(c,u,v,K)
+  const u=fantome?.z===S.z?fantome:t;if(GR()&&u&&u.z===S.z&&!u.plein)cotes(c,u,v,K);if(u&&u.z===S.z&&!u.plein)etiquette(c,u,v,K)
 }
 const point=e=>{const b=$('stage').getBoundingClientRect();return [(e.clientX-b.left-O[0])/K,(e.clientY-b.top-O[1])/K]};
 const surTissu=(v,p)=>p[1]>=0&&p[1]<=v.H&&abs(p[0])<=v.hw(p[1]);
@@ -1202,15 +1227,15 @@ function personnes(l){                         // répartit les articles entre a
   return R}
 function corpsHumain(q){                       // surfaces du corps : même format que les parties d'un vêtement
   const l=[],peau=MN.peau,base='#e6e1d6',aj=(H,hw,pos,col,o={})=>{let HW=0;for(let i=0;i<=40;i++)HW=max(HW,hw(H*i/40));l.push({v:{id:'corps'+l.length,H,hw,HW,pos,bandes:[],mauvais:[]},col,...o})};
-  const tx=table([[0,5.4],[2,9.4],[4.5,15],[9,16],[18,16],[28,15.2],[40,13.2],[50,14.6],[60,16.4],[66,15],[70,9]]),tz=table([[0,5.4],[2,4.6],[4.5,4.9],[9,6.6],[18,8.8],[28,9.2],[40,8.2],[50,9],[60,9.8],[66,8.8],[70,5]]);
+  const tx=table([[0,5.4],[2,9.4],[4.5,15],[9,16],[18,16],[28,15.2],[40,13.2],[50,14.6],[60,16.4],[66,15],[70,9]]),tz=table([[0,5.4],[2,4.6],[4.5,4.4],[9,5.4],[18,6.8],[28,7.6],[40,7.8],[50,9],[60,9.8],[66,8.8],[70,5]]);
   const nu=PIECES[q.k.haut]?.sansManche?table([[0,1],[3,.84],[5,.78],[14,.76],[20,.9],[26,1]]):()=>1;
   aj(70,()=>PI,(x,y)=>[tx(y)*nu(y)*sin(x),-y,tz(y)*nu(y)*cos(x)],base,{peint:c=>{c.fillStyle=peau;c.fillRect(-9,-1,18,8);c.fillRect(-60,-1,120,6)}});
   const cou=table([[0,.02],[.05,5.3],[.5,5.6],[4,5.5],[7,6.2],[10,7.6]]);aj(10,()=>PI,(x,y)=>[cou(y)*sin(x),7-y,cou(y)*.98*cos(x)],peau);
   // Bras : ils suivent l'axe de la manche portée
-  const haut=q.k.haut||q.k.tout,D=PIECES[haut&&PIECES[haut].manche&&PIECES[haut].base.M>=40?haut:'tshirt'],m=construire(PIECES[D===PIECES.tshirt?'tshirt':haut]?(D===PIECES.tshirt?'tshirt':haut):'tshirt',D.base).mancheG,ra=table([[0,5.5],[8,5],[24,4.1],[30,3.8],[54,2.6],[60,2.4]]);
+  const haut=q.k.haut||q.k.tout,D=PIECES[haut&&PIECES[haut].manche&&PIECES[haut].base.M>=40?haut:'tshirt'],m=construire(PIECES[D===PIECES.tshirt?'tshirt':haut]?(D===PIECES.tshirt?'tshirt':haut):'tshirt',D.base).mancheG,ra=table([[0,5.5],[8,5],[24,4.1],[30,3.8],[54,2.6],[60,2.4]]),mince=PIECES[haut]?.sansManche||!haut?()=>1:table([[0,.5],[8,.75],[18,1]]);   // l'épaule reste dans la manche
   const Lm=D.base.M,c0=y=>{const a=m.pos(0,y),b=m.pos(m.hw(y),y);return [(a[0]+b[0])/2,(a[1]+b[1])/2]},fin=c0(Lm-1),av=c0(Lm-5),dir=unit([fin[0]-av[0],fin[1]-av[1],0]),axe=y=>y<Lm-1?c0(y):[fin[0]+dir[0]*(y-Lm+1),fin[1]+dir[1]*(y-Lm+1)];
   const LB=q.ech<1&&Lm>=40?6:min(58,Lm>=40?Lm-1:58);   // le bras s'arrête au poignet, ou dans la manche longue
-  for(const s of [1,-1])aj(LB,()=>PI,(x,y)=>{const a=axe(y),b=axe(y+.6),e=axe(max(0,y-.6)),t=unit([b[0]-e[0],b[1]-e[1],0]),r=ra(y)*min(1,(LB-y)/.05+.01);return [s*(a[0]-r*cos(x)*t[1]),a[1]+r*cos(x)*t[0],-s*r*sin(x)]},peau);
+  for(const s of [1,-1])aj(LB,()=>PI,(x,y)=>{const a=axe(y),b=axe(y+.6),e=axe(max(0,y-.6)),t=unit([b[0]-e[0],b[1]-e[1],0]),r=ra(y)*min(1,(LB-y)/.05+.01);return [s*(a[0]-r*cos(x)*t[1]),a[1]+r*cos(x)*t[0],-s*r*mince(y)*sin(x)]},peau);
   q.main=axe(Lm>=40?Lm-4:55);
   const rj=table([[0,8.4],[10,8],[36,5.6],[45,5.4],[60,5],[74,3.6],[75.95,3.6],[76,.02]]);
   for(const s of [1,-1])aj(76,()=>PI,(x,y)=>{const r=rj(y);return [s*(8.6-y*.008)+r*sin(x),-64-y*q.jambe,r*cos(x)-y*.003]},peau,{peint:c=>{c.fillStyle=base;c.fillRect(-9,-1,18,17)}});
@@ -1396,11 +1421,11 @@ function formulaires(){
     $('zones').replaceChildren(...Object.values(p).filter(v=>!v.deco).map(v=>{const n=surZone(v.id).length;return bouton(v.nom+(n?` (${n})`:''),v.id===S.z,()=>{lier=null;S.z=v.id;S.sel=arme?null:surZone(v.id).at(-1)?.id??null;const t=sel();montrer(v.id,t?.x,t?.y);maj()})}));
     const mo=arme||t?.m;   // toujours affiché, pour que le dessin ne bouge pas quand on choisit un motif
     $('ou').replaceChildren(el('p',{className:'lab',style:'margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',textContent:mo?`Mettre « ${MOTIFS[mo].nom} » sur :`:'Choisis un motif pour le mettre sur :'}),el('div',{className:'row',style:'gap:6px'},...PIECES[S.piece].ou.map(o=>el('button',{textContent:o[0],disabled:!mo,style:'padding:5px 9px;font-size:14px',onclick:()=>{placerA(arme?poser(o[1],[0,0]):sel(),o);G3.tampon=performance.now();CLIENT?versPas('ajuste'):maj()}}))),...boutonsPlein(mo,()=>CLIENT?versPas('ajuste'):maj()));
-    const mt=t&&MOTIFS[t.m],suit=f=>v=>{f(v);accorder(t)};$('props').replaceChildren(...(t?.plein?[champ('Largeur du motif répété (cm)',dix(t.w),suit(v=>t.w=v),{min:4,max:largMax(t.m)}),champ('Espace entre les motifs (cm)',t.esp||0,suit(v=>t.esp=v),{min:0,max:10}),champ('Rotation (°)',t.r,suit(v=>t.r=v),{min:-180,max:180,step:1}),
+    const mt=t&&MOTIFS[t.m],suit=f=>v=>{f(v);accorder(t)};$('props').replaceChildren(...(t?.plein?[formDim(t),champ('Espace entre les motifs (cm)',t.esp||0,suit(v=>t.esp=v),{min:0,max:10}),champ('Rotation (°)',t.r,suit(v=>t.r=v),{min:-180,max:180,step:1}),
       ...(mt.img?[]:[champ('Couleur',t.c1,suit(v=>t.c1=v),{type:'color'}),...(deuxCouleurs(mt)?[champ('Deuxième couleur',t.c2,suit(v=>t.c2=v),{type:'color'})]:[])])]
-      :t?[champ(`Largeur (cm), maximum ${largMax(t.m).toLocaleString('fr-CA')}`,dix(t.w),v=>t.w=v,{min:1,max:largMax(t.m)}),champ('Rotation (°)',t.r,v=>t.r=v,{min:-180,max:180,step:1}),
+      :t?[formDim(t),champ('Rotation (°)',t.r,v=>t.r=v,{min:-180,max:180,step:1}),
       ...(mt.img?[]:[champ('Couleur',t.c1,v=>S.c[0]=t.c1=v,{type:'color'}),...(deuxCouleurs(mt)?[champ('Deuxième couleur',t.c2,v=>S.c[1]=t.c2=v,{type:'color'})]:[])]),
-      el('p',{className:'note',textContent:`Hauteur : ${dix(haut(t)).toLocaleString('fr-CA')} cm`}),...formDistances(t)]
+      ...formDistances(t)]
       :arme?[...(m.img?[]:[champ('Couleur',S.c[0],v=>S.c[0]=v,{type:'color'}),...(deuxCouleurs(m)?[champ('Deuxième couleur',S.c[1],v=>S.c[1]=v,{type:'color'})]:[])]),el('div',{className:'row',style:'margin-top:8px'},el('button',{textContent:'Modifier ce motif',onclick:()=>editer(arme)}),
         ...(suppr?[el('button',{textContent:'Supprimer de la liste',disabled:employe(arme),title:employe(arme)?'Ce motif sert encore, ici ou dans un autre travail.':'',onclick:()=>{if(!confirm(`Supprimer « ${MOTIFS[arme].nom} » de ta liste ?`))return;delete MOTIFS[arme];delete S.perso[arme];delete S.imports[arme];VIGN.delete(arme);S.choix='adinkrahene';arme=null;biblio();maj();sauver()}})]:[]))]:[]));
     $('mes').replaceChildren(champ('Couleur du tissu',s.col,v=>s.col=v,{type:'color'}),champ(PIECES[S.piece].pantalon?'Largeur aux hanches, à plat (cm)':'Largeur à plat (cm)',s.L,v=>s.L=v,{min:10,max:90}),champ('Hauteur (cm)',s.H,v=>s.H=v,{min:4,max:160}),
@@ -1630,7 +1655,7 @@ function formEssai(){const k=ES.k,p=S.photos[k],l=surPhoto(k),t=l.find(t=>t.id==
     el('div',{className:'row',style:'margin-top:10px'},el('button',{textContent:'Ajouter un motif',onclick:ajouterSurPhoto}),...(t?[el('button',{textContent:'Retirer ce motif',onclick:()=>{S.items=S.items.filter(x=>x!==t);if(S.sel===t.id)S.sel=null;ES.s=surPhoto(k).find(x=>x.fv)?.id;refaire()}})]:[])),
     ...(S.items.some(u=>u.p===k&&u.plein)?[el('p',{className:'note',textContent:'Les motifs qui couvrent toute une partie se voient seulement en 3D.'})]:[]),
     ...l.filter(u=>u.fv).map(u=>contraste(u,couleurSous(u),refaire)).filter(Boolean).map(x=>el('p',{className:'warn'},...x)),
-    ...(t?[el('div',{style:'margin-top:14px'},curseur('Taille',' cm de large',dix(t.w),v=>{t.w=v;dessinEssai()},1,largMax(t.m),.5),curseur('Rotation','°',Math.round(t.r),v=>{t.r=v;dessinEssai()},-180,180,5),...(MOTIFS[t.m].img?[]:[el('div',{className:'row'},teinteDe('Couleur','c1'),...(deuxCouleurs(MOTIFS[t.m])?[teinteDe('Détails','c2')]:[]))]))]:[]),
+    ...(t?[el('div',{style:'margin-top:14px'},curseur('Taille',()=>`${cm(t.w)} × ${cm(haut(t))} cm`,dix(t.w),v=>{t.w=v;dessinEssai()},1,largMax(t.m),.5),curseur('Rotation','°',Math.round(t.r),v=>{t.r=v;dessinEssai()},-180,180,5),...(MOTIFS[t.m].img?[]:[el('div',{className:'row'},teinteDe('Couleur','c1'),...(deuxCouleurs(MOTIFS[t.m])?[teinteDe('Détails','c2')]:[]))]))]:[]),
     ...(bouge?[el('button',{style:'margin-top:12px',textContent:'Garder cette place dans ma demande',onclick:()=>{[t.x,t.y]=ici;refaire()}})]:[]),
     el('p',{className:'note',textContent:`La taille, la rotation et les couleurs changent aussi ta demande. La place, elle, se règle à l'étape « Ajuste ton motif »${C?', ou avec le bouton « Garder cette place »':''}. ${C?'Ce vêtement est un exemple : le tien peut être un peu différent.':'C\'est un aperçu : les couleurs et la position peuvent varier un peu.'}`}))}
 function ajouterSurPhoto(){                     // choisir un motif sans quitter la photo
@@ -1644,10 +1669,10 @@ function verif(){                             // ce qui, dans cette demande, peu
   if(im.length)l.push(`Tes images (${im.join(', ')}) : on regarde la netteté, le fond et le droit de les utiliser.`);
   return l.length?[el('div',{className:'warn'},el('strong',{textContent:'À vérifier dans ta demande'}),el('ul',{style:'margin:6px 0 0;padding-left:20px'},...l.map(t=>el('li',{textContent:t}))))]:[]}
 function telecharger(){const d=S.dem;d.regles=SERVICE.regles;d.outil=SERVICE.outil;d.envoi=Date.now();const e=structuredClone(etatSeul());e.items=e.items.filter(t=>e.ens.includes(t.p));for(const t of e.items){delete t.f;delete t.fv}delete e.photos;delete e.fichier;S.fichier=exporter({nom:`Atchô, ${d.nom.trim()}`,vue:S.vue,etat:e});sauver(true);versPas('fini',{hist:P==='fini'})}
-function curseur(nom,unite,val,set,a,b,pas,aide){const o=el('output',{textContent:val.toLocaleString('fr-CA')+unite}),i=el('input',{type:'range',min:a,max:b,step:pas,value:val,ariaLabel:nom});i.oninput=()=>{set(i.valueAsNumber);o.textContent=i.valueAsNumber.toLocaleString('fr-CA')+unite;maj(true)};return el('div',{className:'reg'},el('label',{},el('span',{},nom,...(aide?[bulle(aide)]:[])),o),i)}
+function curseur(nom,unite,val,set,a,b,pas,aide){const lire=n=>typeof unite==='function'?unite(n):n.toLocaleString('fr-CA')+unite,o=el('output',{textContent:lire(val)}),i=el('input',{type:'range',min:a,max:b,step:pas,value:val,ariaLabel:nom});i.oninput=()=>{set(i.valueAsNumber);o.textContent=lire(i.valueAsNumber);maj(true)};return el('div',{className:'reg'},el('label',{},el('span',{},nom,...(aide?[bulle(aide)]:[])),o),i)}
 function reglagesClient(t){if(!t)return $('props').replaceChildren();const m=MOTIFS[t.m],l=S.items.filter(u=>u.p===S.piece),suit=f=>v=>{f(v);accorder(t)};
   $('props').replaceChildren(...(l.length>1?[el('div',{className:'row',style:'margin-bottom:18px'},...l.map((u,i)=>{const n=w=>`${MOTIFS[w.m].nom}, ${NOMS[w.z].toLowerCase()}`,k=l.slice(0,i+1).filter(w=>n(w)===n(u)).length;return bouton(n(u)+(l.filter(w=>n(w)===n(u)).length>1?` (${k})`:''),u===t,()=>{lier=null;S.sel=u.id;S.z=u.z;montrer(u.z,u.x,u.y);maj()})}))]:[]),
-    curseur(t.plein?'Taille du motif répété':'Taille',' cm de large',dix(t.w),suit(v=>t.w=v),t.plein?4:1,largMax(t.m),.5,`Le maximum pour ce motif est ${cm(largMax(t.m))} cm de large, la limite de notre presse.`),...(t.plein?[curseur('Espace entre les motifs',' cm',dix(t.esp||0),suit(v=>t.esp=v),0,10,.5)]:[]),...formDistances(t),curseur('Rotation','°',Math.round(t.r),suit(v=>t.r=v),-180,180,5),
+    curseur(t.plein?'Taille du motif répété':'Taille',()=>`${cm(t.w)} × ${cm(haut(t))} cm`,dix(t.w),suit(v=>t.w=v),t.plein?4:1,largMax(t.m),.5,`Le maximum pour ce motif est ${cm(largMax(t.m))} cm de large, la limite de notre presse.`),formDim(t),...(t.plein?[curseur('Espace entre les motifs',' cm',dix(t.esp||0),suit(v=>t.esp=v),0,10,.5)]:[]),...formDistances(t),curseur('Rotation','°',Math.round(t.r),suit(v=>t.r=v),-180,180,5),
     ...(m.img?[]:[el('div',{className:'row'},champ('Couleur',t.c1,suit(v=>S.c[0]=t.c1=v),{type:'color'}),...(deuxCouleurs(m)?[champ('Détails',t.c2,suit(v=>S.c[1]=t.c2=v),{type:'color'})]:[]))]),
     el('div',{className:'row',style:'margin-top:16px'},el('button',{textContent:'Voir sur un vrai vêtement',onclick:()=>ouvrirEssai(S.piece)}),el('button',{textContent:'Changer de place',onclick:()=>{const a=t.m,j=jumeau(t);S.c=[t.c1,t.c2];if(j)S.items=S.items.filter(u=>u!==j);retirer();arme=a;versPas('ou')}})))}
 function preparerClient(){$('cpied').before($('ptitre').nextSibling);const o=$('mes').parentElement;o.id='outils';$('ou').after($('props'),$('info'),o);$('ou').before($('w2'));$('mini').before($('zones'),$('gestes'),$('dit'),el('div',{id:'plat'}));$('plat').append($('stage'),$('mini'));
