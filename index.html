@@ -694,6 +694,160 @@ MAISON.push(...(()=>{const de=id=>MAISON.find(m=>m.id===id).parts,BC=['#33241B',
    {cat:'coin',id:'panneau-kuba',nom:'Panneau kuba',cm:BC,org:'RD Congo',vb:[128,384],parts:[[32,1],[0,2]].map(([o,c])=>({d:reseau(o,o,64),s:4.4,c,k:cadreR(0,0,128,384)}))},
    {cat:'coin',id:'panneau-imigongo',nom:'Panneau imigongo',cm:['#33241B','#A34A26'],org:'Rwanda',vb:[130,450],parts:[1,2].map(c=>({k:cadreR(0,0,130,450),d:rep(7,i=>i%2===c-1?`M${i*22-22} -10`+rep(16,j=>`L${i*22-22+(j%2?0:24)} ${20+j*30}`)+rep(16,j=>`L${i*22-11+(j%2?24:0)} ${470-j*30}`)+`L${i*22-11} -10Z`:''),c}))},
    {cat:'coin',id:'cauris-poignet',nom:'Cauris, tour de poignet',cm:BC,org:'Ouest, plusieurs pays',vb:[144,36],parts:[{d:rep(6,i=>rond(i*24+12,18,9.5,15)+petale(i*24+12,30,0,24,2.6,-Math.PI/2)),e:1,c:1}]}]})());
+/* Grandes scènes, plus hautes que la presse : dessinées d'un bloc, imprimées en morceaux qui se suivent. Chaque ligne : couleur, trait (0 : plein), dans la falaise, tracé */
+MAISON.push(...(()=>{const L=[[2,4.8,0,"M116 50L134 51L131 74L134 92L126 112L130 132L120 154L123 186L68.3 200.1L65.8 211.7L68.1 223.5L65.4 235.2L63.1 247L65.3 258.8L67.3 270.6L64.4 282.5L62.9 294.4L62.5 306.3L64.9 318.3L62.9 330.4L65.7 342.5L63.4 354.6L61.5 366.9L64.1 379.2L66.4 391.6L63.9 404.1L62.7 416.7L62.5 429.4L65.2 442.1L63.4 455L66.4 468L64.3 481.1L62.5 494.3L65.2 507.7L67.5 521.1L65.1 534.7L63.9 548.5L63.7 562.4L66.3 576.4L64.4 590.6L67.3 605L65.1 619.5L63.1 634.2L65.6 649L67.8 664.1L65.1 679.3L63.6 694.7L63.1 710.3L65.4 726.1L63.2 742.1L65.7 758.3L63.1 774.7L60.7 791.4L62.7 808.3L42.8 807.7L40.8 790.9L43.2 774.3L42.9 757.9L43.9 741.7L45.7 725.8L45.3 710L45.8 694.4L45.1 679.1L44.3 663.9L46.7 648.9L44.2 634L46.2 619.4L45.4 604.9L46.1 590.6L47.6 576.4L46.8 562.4L47 548.5L46 534.7L45 521.1L47.1 507.7L44.5 494.3L46.3 481.1L45.5 468L46 455L47.4 442.1L46.6 429.4L46.8 416.7L45.8 404.1L44.8 391.6L47.1 379.2L44.5 366.8L46.4 354.5L45.7 342.3L46.5 330.2L48.1 318.1L47.5 306.1L48 294.1L47.3 282.1L46.6 270.2L49.2 258.3L47.1 246.5L49.4 234.6L49.2 222.8L50.4 211L52.5 199.3L52 184L62 166L74 154L80 134L92 120L94 100L106 86L106 68Z"],
+ [1,0,0,"M116 50L134 51L131 74L134 92L126 112L130 132L120 154L123 186L68.3 200.1L65.8 211.7L68.1 223.5L65.4 235.2L63.1 247L65.3 258.8L67.3 270.6L64.4 282.5L62.9 294.4L62.5 306.3L64.9 318.3L62.9 330.4L65.7 342.5L63.4 354.6L61.5 366.9L64.1 379.2L66.4 391.6L63.9 404.1L62.7 416.7L62.5 429.4L65.2 442.1L63.4 455L66.4 468L64.3 481.1L62.5 494.3L65.2 507.7L67.5 521.1L65.1 534.7L63.9 548.5L63.7 562.4L66.3 576.4L64.4 590.6L67.3 605L65.1 619.5L63.1 634.2L65.6 649L67.8 664.1L65.1 679.3L63.6 694.7L63.1 710.3L65.4 726.1L63.2 742.1L65.7 758.3L63.1 774.7L60.7 791.4L62.7 808.3L42.8 807.7L40.8 790.9L43.2 774.3L42.9 757.9L43.9 741.7L45.7 725.8L45.3 710L45.8 694.4L45.1 679.1L44.3 663.9L46.7 648.9L44.2 634L46.2 619.4L45.4 604.9L46.1 590.6L47.6 576.4L46.8 562.4L47 548.5L46 534.7L45 521.1L47.1 507.7L44.5 494.3L46.3 481.1L45.5 468L46 455L47.4 442.1L46.6 429.4L46.8 416.7L45.8 404.1L44.8 391.6L47.1 379.2L44.5 366.8L46.4 354.5L45.7 342.3L46.5 330.2L48.1 318.1L47.5 306.1L48 294.1L47.3 282.1L46.6 270.2L49.2 258.3L47.1 246.5L49.4 234.6L49.2 222.8L50.4 211L52.5 199.3L52 184L62 166L74 154L80 134L92 120L94 100L106 86L106 68Z"],
+ ["#8E9599",0,1,"M100 60L122 74L112 94L88 110Z"],
+ ["#AAB0B3",0,1,"M140 88L112 112L122 130L140 124Z"],
+ ["#8E9599",0,1,"M48 188L74 150L98 160L88 192Z"],
+ ["#22333B",1.4,1,"M104 124L112 134L108 146M88 168L98 174"],
+ ["#AAB0B3",0,1,"M78.7 209.3L60.4 214.2L63.3 232.4L76.8 241.2Z"],
+ ["#22333B",1.4,1,"M52.5 211.7L55.4 217.9"],
+ ["#8E9599",0,1,"M40.2 263.8L62 270.6L55.3 290.3L39.1 297.8Z"],
+ ["#22333B",1.4,1,"M61.8 276.6L65.6 282.7L63.4 288.6"],
+ ["#8E9599",0,1,"M74.7 329.8L56.6 335.5L60.3 353.5L74.2 361.8Z"],
+ ["#22333B",1.4,1,"M48.6 333.4L51.7 339.4"],
+ ["#AAB0B3",0,1,"M38.2 388L60.2 394.1L54.1 414L38.1 422Z"],
+ ["#22333B",1.4,1,"M60.2 400.1L64.2 406.1L62.1 412.1"],
+ ["#8E9599",0,1,"M74.2 456.7L56.2 462.7L60.3 480.7L74.3 488.7Z"],
+ ["#22333B",1.4,1,"M48.2 460.8L51.4 466.8"],
+ ["#8E9599",0,1,"M38.4 520.3L60.4 526.3L54.4 546.3L38.4 554.3Z"],
+ ["#22333B",1.4,1,"M60.4 532.3L64.4 538.2L62.4 544.3"],
+ ["#AAB0B3",0,1,"M74.3 595.3L56.3 601.2L60.2 619.3L74.2 627.3Z"],
+ ["#22333B",1.4,1,"M48.3 599.2L51.5 605.2"],
+ ["#8E9599",0,1,"M37.7 666.1L59.6 672.4L53.3 692.3L37.2 700.1Z"],
+ ["#22333B",1.4,1,"M59.5 678.4L63.4 684.5L61.3 690.4"],
+ ["#8E9599",0,1,"M71.9 750.8L53.8 756.3L57.3 774.4L71 782.7Z"],
+ ["#22333B",1.4,1,"M45.8 754L48.8 760.1"],
+ ["#FBF8F0",1.8,1,"M124 60L123.1 64.3M122 69.4L121.1 73.7M120.1 78.8L119.2 83.1M118.1 88.2L117.2 92.5M116.2 97.6L115.3 101.9M114.2 107L114 108L113.2 111.3M112 116.3L111 120.6M109.8 125.7L108.7 129.9M107.5 135L106.5 139.3M105.3 144.3L104.3 148.6M103 153.7L102 158M98.7 162L95.9 165.4M92.6 169.4L89.8 172.7M86.5 176.7L83.6 180.1M80.3 184.1L77.5 187.5M74.2 191.5L71.4 194.9M68.1 198.9L65.3 202.3M62.2 206.4L62 210.8M61.8 216L61.6 220.4M61.2 225.6L60.7 229.9M60.1 235.1L59.6 239.5M59 244.6L58.5 249M57.9 254.2L57.4 258.5M57 263.7L56.8 268.1M56.6 273.3L56.3 277.7M56.4 282.9L56.6 287.3M56.8 292.5L56.9 296.6L56.9 296.9M57.2 302.1L57.5 306.5M57.8 311.7L58 315L58 316.1M58.1 321.3L58.1 325.7M58.2 330.9L58.2 333.5L58.1 335.3M57.8 340.5L57.5 344.8M57.2 350L57.1 352.2L56.9 354.4M56.4 359.6L56 364M55.6 369.2L55.4 371L55.3 373.6M55.1 378.8L54.9 383.1M54.7 388.3L54.6 389.9L54.7 392.7M54.9 397.9L55.1 402.3M55.2 407.5L55.3 409.1L55.5 411.9M55.9 417.1L56.3 421.5M56.7 426.7L56.8 428.5L56.9 431.1M57.2 436.3L57.4 440.7M57.7 445.8L57.8 448.1L57.7 450.2M57.6 455.4L57.5 459.8M57.4 465L57.3 468L57.2 469.4M56.8 474.6L56.5 479M56.1 484.2L55.8 488.1L55.8 488.6M55.5 493.8L55.3 498.2M55.1 503.4L54.8 507.8M54.9 513L55 517.4M55.1 522.6L55.2 527M55.4 532.1L55.7 536.5M56 541.7L56.3 546.1M56.7 551.3L56.9 555.7M57.2 560.9L57.4 565.3M57.7 570.5L57.8 571.7L57.8 574.9M57.7 580.1L57.7 584.5M57.6 589.7L57.6 593.4L57.6 594.1M57.2 599.3L57 603.7M56.6 608.8L56.3 613.2M56 618.4L55.7 622.8M55.3 628L55 632.4M54.6 637.6L54.6 638.1L54.5 642M54.5 647.2L54.4 651.6M54.4 656.8L54.3 661L54.3 661.2M54.5 666.4L54.7 670.8M54.9 676L55 680.4M55.3 685.6L55.4 689.9M55.7 695.1L55.8 699.5M56.1 704.7L56.2 708.1L56.2 709.1M56.1 714.3L56.1 718.7M56 723.9L55.9 728.3M55.8 733.5L55.5 737.9M55.2 743.1L54.9 747.5M54.5 752.7L54.2 757L54.2 757.1M53.7 762.3L53.3 766.6M52.9 771.8L52.5 776.2M52 781.4L51.9 782.3L51.7 785.8M51.4 791L51.1 795.3M50.8 800.5L50.6 804.9"],
+ ["#F5C93B",1.8,0,"M77.1 215.9L76.5 229.3L75.9 242.8L75.3 256.3L74.9 269.8L74.5 283.4L74.1 297L73.8 310.7L73.6 324.5L73.4 338.4L73.2 352.3L73.1 366.4L73 380.5L73 394.8L73 409.1L73 423.6L73 438.3L73 453L73 468L73.1 483L73.1 498.3L73.2 513.7L73.2 529.3L73.2 545L73.2 561L73.2 577.1L73.1 593.5L73 610.1L72.9 626.9L72.7 643.9L72.5 661.2L72.3 678.7L72 696.4L71.6 714.5L71.2 732.7L70.7 751.3L70.1 770.1L69.5 789.2L68.8 808.6"],
+ [2,8,0,"M86.2 231.4L79.8 237.1L72.9 233.2M74.7 251.4L72.1 250.2M72.1 250.2L69 250.8M84.4 263.7L79.7 267.8M79.7 267.8L77 268.4M83.3 231.3L75.1 223.9L74.7 212"],
+ [2,9.4,0,"M86.5 246.8L90.2 258.8L79.7 267.8M84.1 246.7L77.9 252.8L72.1 250.2"],
+ [2,15.3,0,"M84.8 230.2L85.6 245.6"],
+ [2,8.3,0,"M84.8 230.2L83.8 220.5"],
+ [2,0,0,"M75.7 220.1A8.1 8.1 0 1 0 91.9 220.8A8.1 8.1 0 1 0 75.7 220.1ZM75.1 218.8A8.7 8.7 0 0 1 92.6 219.6Z"],
+ ["#E8B48C",4.5,0,"M86.2 231.4L79.8 237.1L72.9 233.2"],
+ ["#2E78A8",5.9,0,"M86.5 246.8L90.2 258.8L79.7 267.8M84.1 246.7L77.9 252.8L72.1 250.2"],
+ ["#E8B48C",4.5,0,"M74.7 251.4L72.1 250.2"],
+ ["#E8A33A",4.5,0,"M72.1 250.2L69 250.8"],
+ ["#E8B48C",4.5,0,"M84.4 263.7L79.7 267.8"],
+ ["#E8A33A",4.5,0,"M79.7 267.8L77 268.4"],
+ ["#F0692C",11.8,0,"M84.8 230.2L85.6 245.6"],
+ ["#E8B48C",4.7,0,"M84.8 230.2L83.8 220.5"],
+ ["#E8B48C",0,0,"M77.4 220.2A6.4 6.4 0 1 0 90.2 220.7A6.4 6.4 0 1 0 77.4 220.2Z"],
+ ["#F5C93B",0,0,"M76.9 219A7 7 0 0 1 90.8 219.6Z"],
+ [2,1.9,0,"M77.2 219L90.4 219.6"],
+ ["#E8B48C",4.5,0,"M83.3 231.3L75.1 223.9L74.7 212"],
+ [2,8,0,"M83.2 340.6L79.5 328.8L70.6 319.3M74 370.4L70.1 372.6M70.1 372.6L67 373.3M84.3 367.6L80 371.3M80 371.3L77.4 371.9M80.3 340.6L73.2 343.8L69.3 335.8"],
+ [2,9.4,0,"M84 356L89.6 363.1L80 371.3M81.6 355.9L78.7 367.7L70.1 372.6"],
+ [2,15.3,0,"M81.8 339.4L83 354.8"],
+ [2,8.3,0,"M81.8 339.4L81.4 329.7"],
+ [2,0,0,"M73.2 329.7A8.1 8.1 0 1 0 89.5 329.8A8.1 8.1 0 1 0 73.2 329.7ZM72.7 328.4A8.7 8.7 0 0 1 90.1 328.6Z"],
+ ["#8A5230",4.5,0,"M83.2 340.6L79.5 328.8L70.6 319.3"],
+ ["#F0692C",5.9,0,"M84 356L89.6 363.1L80 371.3M81.6 355.9L78.7 367.7L70.1 372.6"],
+ ["#8A5230",4.5,0,"M74 370.4L70.1 372.6"],
+ ["#E8A33A",4.5,0,"M70.1 372.6L67 373.3"],
+ ["#8A5230",4.5,0,"M84.3 367.6L80 371.3"],
+ ["#E8A33A",4.5,0,"M80 371.3L77.4 371.9"],
+ ["#FBF8F0",11.8,0,"M81.8 339.4L83 354.8"],
+ ["#8A5230",4.7,0,"M81.8 339.4L81.4 329.7"],
+ ["#8A5230",0,0,"M75 329.7A6.4 6.4 0 1 0 87.7 329.8A6.4 6.4 0 1 0 75 329.7Z"],
+ ["#7CC4E4",0,0,"M74.4 328.5A7 7 0 0 1 88.3 328.7Z"],
+ [2,1.9,0,"M74.8 328.5L88 328.6"],
+ ["#8A5230",4.5,0,"M80.3 340.6L73.2 343.8L69.3 335.8"],
+ [2,8,0,"M85.2 457.1L93.2 461.8L99.1 454.7M70.9 479.1L69.2 483.5M69.2 483.5L66.2 484.3M78.8 488.7L73.5 493M73.5 493L70.9 493.7M82.8 457.1L74.3 452.4L69.6 442"],
+ [2,9.4,0,"M83.8 471.5L85.3 483.5L73.5 493M81.5 471.5L73 473.6L69.2 483.5"],
+ [2,15.3,0,"M83.8 456.1L82.9 471.2"],
+ [2,8.3,0,"M83.8 456.1L84.7 446.7"],
+ [2,0,0,"M76.6 446.7A8.1 8.1 0 1 0 92.8 446.7A8.1 8.1 0 1 0 76.6 446.7ZM76 445.5A8.7 8.7 0 0 1 93.4 445.4Z"],
+ ["#F0C8A4",4.5,0,"M85.2 457.1L93.2 461.8L99.1 454.7"],
+ ["#2E78A8",5.9,0,"M83.8 471.5L85.3 483.5L73.5 493M81.5 471.5L73 473.6L69.2 483.5"],
+ ["#F0C8A4",4.5,0,"M70.9 479.1L69.2 483.5"],
+ ["#E8A33A",4.5,0,"M69.2 483.5L66.2 484.3"],
+ ["#F0C8A4",4.5,0,"M78.8 488.7L73.5 493"],
+ ["#E8A33A",4.5,0,"M73.5 493L70.9 493.7"],
+ ["#F5C93B",11.8,0,"M83.8 456.1L82.9 471.2"],
+ ["#F0C8A4",4.7,0,"M83.8 456.1L84.7 446.7"],
+ ["#F0C8A4",0,0,"M78.3 446.7A6.4 6.4 0 1 0 91.1 446.7A6.4 6.4 0 1 0 78.3 446.7Z"],
+ ["#F0692C",0,0,"M77.7 445.6A7 7 0 0 1 91.6 445.5Z"],
+ [2,1.9,0,"M78.1 445.5L91.3 445.5"],
+ ["#F0C8A4",4.5,0,"M82.8 457.1L74.3 452.4L69.6 442"],
+ [2,8,0,"M82.9 588.4L76.8 594.2L69.7 590.7M72.3 608.7L69.6 607.7M69.6 607.7L66.6 608.3M82.4 620.7L77.8 624.9M77.8 624.9L75.2 625.6M80.1 588.4L71.7 581.2L70.8 569.4"],
+ [2,9.4,0,"M83.8 603.7L88 615.5L77.8 624.9M81.5 603.7L75.5 610L69.6 607.7"],
+ [2,15.3,0,"M81.5 587.2L82.9 602.5"],
+ [2,8.3,0,"M81.5 587.2L80.2 577.5"],
+ [2,0,0,"M72 577.5A8.1 8.1 0 1 0 88.3 577.5A8.1 8.1 0 1 0 72 577.5ZM71.5 576.2A8.7 8.7 0 0 1 88.9 576.3Z"],
+ ["#B4713F",4.5,0,"M82.9 588.4L76.8 594.2L69.7 590.7"],
+ ["#FBF8F0",5.9,0,"M83.8 603.7L88 615.5L77.8 624.9M81.5 603.7L75.5 610L69.6 607.7"],
+ ["#B4713F",4.5,0,"M72.3 608.7L69.6 607.7"],
+ ["#E8A33A",4.5,0,"M69.6 607.7L66.6 608.3"],
+ ["#B4713F",4.5,0,"M82.4 620.7L77.8 624.9"],
+ ["#E8A33A",4.5,0,"M77.8 624.9L75.2 625.6"],
+ ["#A9D3C4",11.8,0,"M81.5 587.2L82.9 602.5"],
+ ["#B4713F",4.7,0,"M81.5 587.2L80.2 577.5"],
+ ["#B4713F",0,0,"M73.8 577.5A6.4 6.4 0 1 0 86.5 577.5A6.4 6.4 0 1 0 73.8 577.5Z"],
+ ["#E5484D",0,0,"M73.2 576.3A7 7 0 0 1 87.1 576.4Z"],
+ [2,1.9,0,"M73.6 576.3L86.8 576.4"],
+ ["#B4713F",4.5,0,"M80.1 588.4L71.7 581.2L70.8 569.4"],
+ [2,8,0,"M82.9 766.3L76.5 774.2L69.5 771.6M76.6 798.6L76 803.9M76 803.9L72.9 804.5M86.1 798.9L86.4 804.2M86.4 804.2L83.7 804.9M80.1 766.3L72.6 763.6L70 755.1"],
+ [2,9.4,0,"M83.3 781.7L85.8 792.4L86.4 804.2M80 781.6L77.3 792.1L76 803.9"],
+ [2,15.3,0,"M81.5 765.1L82.4 780.5"],
+ [2,8.3,0,"M81.5 765.1L80.9 755.4"],
+ [2,0,0,"M72.7 755.2A8.1 8.1 0 1 0 89 755.7A8.1 8.1 0 1 0 72.7 755.2ZM72.2 753.9A8.7 8.7 0 0 1 89.6 754.5Z"],
+ ["#8A5230",4.5,0,"M82.9 766.3L76.5 774.2L69.5 771.6"],
+ ["#FBF8F0",5.9,0,"M83.3 781.7L85.8 792.4L86.4 804.2M80 781.6L77.3 792.1L76 803.9"],
+ ["#8A5230",4.5,0,"M76.6 798.6L76 803.9"],
+ ["#E8A33A",4.5,0,"M76 803.9L72.9 804.5"],
+ ["#8A5230",4.5,0,"M86.1 798.9L86.4 804.2"],
+ ["#E8A33A",4.5,0,"M86.4 804.2L83.7 804.9"],
+ ["#F0692C",11.8,0,"M81.5 765.1L82.4 780.5"],
+ ["#8A5230",4.7,0,"M81.5 765.1L80.9 755.4"],
+ ["#8A5230",0,0,"M74.5 755.2A6.4 6.4 0 1 0 87.2 755.6A6.4 6.4 0 1 0 74.5 755.2Z"],
+ ["#F5C93B",0,0,"M74 754A7 7 0 0 1 87.9 754.5Z"],
+ [2,1.9,0,"M74.3 754L87.5 754.5"],
+ ["#8A5230",4.5,0,"M80.1 766.3L72.6 763.6L70 755.1"],
+ [2,6.5,0,"M85.8 86.4L90.3 91.7L96.2 89.4M92.6 103.6L94.8 103M94.8 103L97.2 103.8M83.5 112.4L86.8 116.1M86.8 116.1L88.9 116.9M88.1 86.7L95.5 81.7L97.2 72.3"],
+ [2,7.6,0,"M83.8 98.6L79.5 107.8L86.8 116.1M85.7 98.8L89.9 104.4L94.8 103"],
+ [2,12.3,0,"M87 85.6L84.7 97.8"],
+ [2,6.6,0,"M87 85.6L89 78"],
+ [2,0,0,"M95.5 78.6A6.6 6.6 0 1 0 82.4 77.3A6.6 6.6 0 1 0 95.5 78.6ZM96 77.7A7 7 0 0 0 82.1 76.3Z"],
+ ["#F0C8A4",3.6,0,"M85.8 86.4L90.3 91.7L96.2 89.4"],
+ ["#F0692C",4.8,0,"M83.8 98.6L79.5 107.8L86.8 116.1M85.7 98.8L89.9 104.4L94.8 103"],
+ ["#F0C8A4",3.6,0,"M92.6 103.6L94.8 103"],
+ ["#E8A33A",3.6,0,"M94.8 103L97.2 103.8"],
+ ["#F0C8A4",3.6,0,"M83.5 112.4L86.8 116.1"],
+ ["#E8A33A",3.6,0,"M86.8 116.1L88.9 116.9"],
+ ["#7CC4E4",9.5,0,"M87 85.6L84.7 97.8"],
+ ["#F0C8A4",3.8,0,"M87 85.6L89 78"],
+ ["#F0C8A4",0,0,"M94.1 78.5A5.1 5.1 0 1 0 83.9 77.5A5.1 5.1 0 1 0 94.1 78.5Z"],
+ ["#F5C93B",0,0,"M94.6 77.6A5.6 5.6 0 0 0 83.5 76.5Z"],
+ [2,1.5,0,"M94.3 77.6L83.8 76.5"],
+ ["#F0C8A4",3.6,0,"M88.1 86.7L95.5 81.7L97.2 72.3"],
+ [2,5.2,0,"M122.9 28.4L128.1 23.2L129.6 16.2M119.4 46.9L119.3 49.7M119.3 49.7L117.3 50.1M125.2 46.9L125.3 49.7M125.3 49.7L123.7 50.1M121.1 28.4L116.5 23.2L115 16.2"],
+ [2,6.1,0,"M123.5 38.3L125 43.6L125.3 49.7M121.4 38.3L119.6 43.6L119.3 49.7"],
+ [2,9.9,0,"M122 27.6L122.9 37.5"],
+ [2,5.3,0,"M122 27.6L122.3 21.7"],
+ [2,0,0,"M117.1 21.7A5.2 5.2 0 1 0 127.5 21.7A5.2 5.2 0 1 0 117.1 21.7ZM116.7 20.9A5.6 5.6 0 0 1 127.9 20.9Z"],
+ ["#B4713F",2.9,0,"M122.9 28.4L128.1 23.2L129.6 16.2"],
+ ["#F5C93B",3.8,0,"M123.5 38.3L125 43.6L125.3 49.7M121.4 38.3L119.6 43.6L119.3 49.7"],
+ ["#B4713F",2.9,0,"M119.4 46.9L119.3 49.7"],
+ ["#E8A33A",2.9,0,"M119.3 49.7L117.3 50.1"],
+ ["#B4713F",2.9,0,"M125.2 46.9L125.3 49.7"],
+ ["#E8A33A",2.9,0,"M125.3 49.7L123.7 50.1"],
+ ["#F0692C",7.6,0,"M122 27.6L122.9 37.5"],
+ ["#B4713F",3,0,"M122 27.6L122.3 21.7"],
+ ["#B4713F",0,0,"M118.2 21.7A4.1 4.1 0 1 0 126.4 21.7A4.1 4.1 0 1 0 118.2 21.7Z"],
+ ["#A9D3C4",0,0,"M117.8 21A4.5 4.5 0 0 1 126.8 21Z"],
+ [2,1.2,0,"M118 21L126.6 21"],
+ ["#B4713F",2.9,0,"M121.1 28.4L116.5 23.2L115 16.2"],
+ ["#5FB09A",2.4,0,"M43.9 274.3L39.2 266.9M43.9 274.3L44.2 265.5M43.9 274.3L49.1 267.2"],
+ ["#5FB09A",2.6,0,"M40.3 498.3L34.9 490.4M40.3 498.3L40.3 488.7M40.3 498.3L45.7 490.4"],
+ ["#5FB09A",2.9,0,"M36 807.4L30.5 798.6M36 807.4L36.4 797M36 807.4L42.2 799"],
+ ["#5FB09A",2.2,0,"M100 809.8L95.7 803M100 809.8L100.3 801.8M100 809.8L104.7 803.4"]],
+  K=["M116 50L134 51L131 74L134 92L126 112L130 132L120 154L123 186L68.3 200.1L65.8 211.7L68.1 223.5L65.4 235.2L63.1 247L65.3 258.8L67.3 270.6L64.4 282.5L62.9 294.4L62.5 306.3L63.6 312L47.8 312L47.5 306.1L48 294.1L47.3 282.1L46.6 270.2L49.2 258.3L47.1 246.5L49.4 234.6L49.2 222.8L50.4 211L52.5 199.3L52 184L62 166L74 154L80 134L92 120L94 100L106 86L106 68Z","M63.6 312L64.9 318.3L62.9 330.4L65.7 342.5L63.4 354.6L61.5 366.9L64.1 379.2L66.4 391.6L63.9 404.1L62.7 416.7L62.5 429.4L65.2 442.1L63.4 455L66.4 468L64.3 481.1L62.5 494.3L65.2 507.7L67.5 521.1L65.1 534.7L63.9 548.5L63.7 562.4L64 564L46.9 564L46.8 562.4L47 548.5L46 534.7L45 521.1L47.1 507.7L44.5 494.3L46.3 481.1L45.5 468L46 455L47.4 442.1L46.6 429.4L46.8 416.7L45.8 404.1L44.8 391.6L47.1 379.2L44.5 366.8L46.4 354.5L45.7 342.3L46.5 330.2L48.1 318.1L47.8 312Z","M64 564L66.3 576.4L64.4 590.6L67.3 605L65.1 619.5L63.1 634.2L65.6 649L67.8 664.1L65.1 679.3L63.6 694.7L63.1 710.3L65.4 726.1L63.2 742.1L65.7 758.3L63.1 774.7L60.7 791.4L62.7 808.3L42.8 807.7L40.8 790.9L43.2 774.3L42.9 757.9L43.9 741.7L45.7 725.8L45.3 710L45.8 694.4L45.1 679.1L44.3 663.9L46.7 648.9L44.2 634L46.2 619.4L45.4 604.9L46.1 590.6L47.6 576.4L46.9 564Z"],F="M116 50L134 51L131 74L134 92L126 112L130 132L120 154L123 186L68.3 200.1L65.8 211.7L68.1 223.5L65.4 235.2L63.1 247L65.3 258.8L67.3 270.6L64.4 282.5L62.9 294.4L62.5 306.3L64.9 318.3L62.9 330.4L65.7 342.5L63.4 354.6L61.5 366.9L64.1 379.2L66.4 391.6L63.9 404.1L62.7 416.7L62.5 429.4L65.2 442.1L63.4 455L66.4 468L64.3 481.1L62.5 494.3L65.2 507.7L67.5 521.1L65.1 534.7L63.9 548.5L63.7 562.4L66.3 576.4L64.4 590.6L67.3 605L65.1 619.5L63.1 634.2L65.6 649L67.8 664.1L65.1 679.3L63.6 694.7L63.1 710.3L65.4 726.1L63.2 742.1L65.7 758.3L63.1 774.7L60.7 791.4L62.7 808.3L42.8 807.7L40.8 790.9L43.2 774.3L42.9 757.9L43.9 741.7L45.7 725.8L45.3 710L45.8 694.4L45.1 679.1L44.3 663.9L46.7 648.9L44.2 634L46.2 619.4L45.4 604.9L46.1 590.6L47.6 576.4L46.8 562.4L47 548.5L46 534.7L45 521.1L47.1 507.7L44.5 494.3L46.3 481.1L45.5 468L46 455L47.4 442.1L46.6 429.4L46.8 416.7L45.8 404.1L44.8 391.6L47.1 379.2L44.5 366.8L46.4 354.5L45.7 342.3L46.5 330.2L48.1 318.1L47.5 306.1L48 294.1L47.3 282.1L46.6 270.2L49.2 258.3L47.1 246.5L49.4 234.6L49.2 222.8L50.4 211L52.5 199.3L52 184L62 166L74 154L80 134L92 120L94 100L106 86L106 68Z",Y=[-40,312,564,840],N=['haut','milieu','bas'];
+  const bord=d=>{let a=1e9,b=-1e9;for(const m of d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)){const y=+m[2];a=Math.min(a,y);b=Math.max(b,y)}for(const m of d.matchAll(/A[\d.]+ ([\d.]+) \S+ \d \d (-?[\d.]+) (-?[\d.]+)/g)){a=Math.min(a,+m[3]-m[1]);b=Math.max(b,+m[3]+ +m[1])}return [a,b]};
+  const parts=i=>L.flatMap(([c,s,k,d])=>{const p={d,c,...(s?{s,r:1}:{})},[a,b]=bord(d);if(i<0)return [k?{...p,k:F}:p];if(b<=Y[i]||a>=Y[i+1])return [];return [k?{...p,k:K[i]}:a<Y[i]||b>Y[i+1]?{...p,k:cadreR(-60,Y[i],280,Y[i+1]-Y[i])}:p]});
+  return ['d','g'].flatMap(c=>[-1,0,1,2].map(i=>({cat:'general',id:`escalade-${c}${i<0?'':'-'+(i+1)}`,nom:i<0?`Escalade en 3 morceaux, jambe ${c==='d'?'droite':'gauche'}`:`Escalade, ${N[i]}`,cm:['#C4C8CA','#F3E7CC'],vb:[160,830],...(i<0?{morceaux:[1,2,3].map(n=>`escalade-${c}-${n}`),hauteur:76}:{scene:`escalade-${c}`}),parts:c==='d'?parts(i):parts(i).map(p=>({...p,t:[-1,0,0,1,160,0]}))})))})());
 /* ---------- Origines : pays et région ---------- */
 const A_PART=['couleur','fete','quebec','blague','general'],FETES={valentin:'Saint-Valentin',noel:'Noël',an:'Nouvel An',jean:'Saint-Jean',grace:'Action de grâce',halloween:'Halloween'};   // rayons gardés à part, même en triant par pays
 const REGIONS={'Ghana':'Afrique de l\'Ouest','Mali':'Afrique de l\'Ouest','Nigeria':'Afrique de l\'Ouest','Niger':'Afrique de l\'Ouest','Burkina Faso':'Afrique de l\'Ouest','Côte d\'Ivoire':'Afrique de l\'Ouest','Sénégal':'Afrique de l\'Ouest',
@@ -958,7 +1112,21 @@ function habiller(zs,m,c1,c2){                 // pose le motif sur une ou deux 
   S.sel=t.id;S.z=t.z;arme=fantome=null;G3.tampon=performance.now();return t}
 const boutonsPlein=(mo,suite)=>!pleinsDe().length?[]:[el('p',{className:'lab',textContent:'Ou couvrir toute une partie :'}),el('div',{className:'row',style:'gap:6px'},...pleinsDe().map(([n,l])=>el('button',{textContent:n,disabled:!mo,style:'padding:5px 9px;font-size:14px',onclick:()=>{const t=arme?null:sel(),m=arme||t.m,c=t?[t.c1,t.c2]:S.c;if(t&&!t.plein)retirer();habiller(l,m,...c);suite()}})))];
 const jumeau=t=>t?.plein?S.items.find(u=>u!==t&&u.plein&&u.p===t.p&&u.m===t.m&&u.z===t.z.replace(/[GD]$/,x=>x==='G'?'D':'G')):null;   // l'autre manche ou l'autre jambe suit les mêmes réglages
-const accorder=t=>{const j=jumeau(t);if(j)for(const k of ['w','r','esp','c1','c2'])j[k]=t[k]};
+/* Scènes en morceaux : les morceaux liés (même « suite ») gardent leur place les uns par rapport aux autres */
+const suiteDe=t=>t?.suite?S.items.filter(u=>u.suite===t.suite&&u.p===t.p):[];
+const centreBB=m=>[MOTIFS[m].bb[0]+MOTIFS[m].bb[2]/2,MOTIFS[m].bb[1]+MOTIFS[m].bb[3]/2];
+function suivre(t){                           // les autres morceaux suivent celui qu'on bouge, tourne, colore ou agrandit
+  const l=suiteDe(t).filter(u=>u!==t);if(!l.length||!MOTIFS[t.m].scene)return;const M=MOTIFS[t.m],K=min(...[t,...l].map(u=>PLAQUE/max(MOTIFS[u.m].bb[2],MOTIFS[u.m].bb[3])));let k=t.w/M.bb[2];if(k>K){k=K;t.w=k*M.bb[2]}
+  const a=t.r*PI/180,o=centreBB(t.m);for(const u of l){if(!MOTIFS[u.m].scene)continue;const q=centreBB(u.m),X=(q[0]-o[0])*k,Y=(q[1]-o[1])*k;Object.assign(u,{z:t.z,r:t.r,c1:t.c1,c2:t.c2,w:MOTIFS[u.m].bb[2]*k,x:t.x+X*cos(a)-Y*sin(a),y:t.y+X*sin(a)+Y*cos(a)})}}
+function deployer(t){                         // une scène entière devient ses morceaux, à leur vraie taille ; sur une jambe, du bon côté
+  if(!MOTIFS[t.m].morceaux||t.plein)return t;const v=parties()[t.z],g=/^(avant|arriere)([GD])$/.exec(t.z);if(g)t.m=t.m.replace(/[gd]$/,(g[1]==='avant')===(g[2]==='D')?'d':'g');
+  const M=MOTIFS[t.m],B=M.bb;let a=v.cou?v.cou[1]:0,b=v.H;for(const [,Y,L,H] of v.mauvais)if(L>=198){if(Y<=0)a=max(a,Y+H);else b=min(b,Y)}
+  const k=min(M.hauteur,(b-a)*.96)/B[3],h=k*B[3],w=k*B[2],cy=g?(a+b)/2:max(a+h/2,min(b-h/2,t.y));let cx=t.x;
+  if(g){let e=99;for(let y=cy-h/2;y<=cy+h/2;y+=1)e=min(e,v.hw(y));cx=(t.m.endsWith('d')?-1:1)*(e-2-w/2)}
+  const o=centreBB(t.m),id=nouvelId(),l=M.morceaux.map((m,i)=>{const q=centreBB(m);return {id:i?S.n++:t.id,m,p:t.p,z:t.z,x:cx+(q[0]-o[0])*k,y:cy+(q[1]-o[1])*k,w:MOTIFS[m].bb[2]*k,r:0,c1:t.c1,c2:t.c2,suite:id}});
+  const i=S.items.indexOf(t);S.items.splice(i,1,...l);S.sel=l[0].id;return l[0]}
+const lien=t=>{const l=suiteDe(t);return l.length<2?[]:[el('div',{className:'dist'},el('p',{className:'lab',textContent:`Morceau ${l.findIndex(u=>u===t)+1} sur ${l.length}`}),el('p',{className:'note',textContent:'Les morceaux bougent ensemble, bord à bord. Détache-les pour les placer un par un.'}),el('button',{textContent:'Détacher les morceaux',onclick:()=>{for(const u of l){u.x=dix(u.x);u.y=dix(u.y);delete u.suite}maj()}}))]};
+const accorder=t=>{suivre(t);const j=jumeau(t);if(j)for(const k of ['w','r','esp','c1','c2'])j[k]=t[k]};
 
 /* Modèles : des points de départ complets, à modifier */
 const MODELES=[
@@ -1003,10 +1171,10 @@ function regrouper(){const ts=S.items.filter(t=>lier.has(t.id));lier=null;if(ts.
 const DESSINS={gri:'M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16',dup:'M8 8h12v12H8zM16 8V4H4v12h4',sup:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',lie:'M3 3h9v9H3zM12 12h9v9h-9zM15 4h5v5M9 20H4v-5',sep:'M3 3h7v7H3zM14 14h7v7h-7zM13 11l5-5M18 10V6h-4',mod:'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4',ret:'M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3'};
 let jete=null;                                // dernière suppression, pour pouvoir revenir en arrière
 const vises=()=>lier?S.items.filter(t=>lier.has(t.id)):[sel()].filter(t=>t&&t.z===S.z);
-function dupliquerPose(){const v=parties()[S.z],n=vises().filter(t=>!t.plein).map(t=>{const c={...t,id:S.n++},e=t.w+1,va=x=>abs(x)+t.w/2<=v.hw(max(0,min(v.H,t.y)));delete c.f;delete c.fv;
+function dupliquerPose(){const v=parties()[S.z],n=vises().filter(t=>!t.plein).map(t=>{const c={...t,id:S.n++},e=t.w+1,va=x=>abs(x)+t.w/2<=v.hw(max(0,min(v.H,t.y)));delete c.f;delete c.fv;delete c.suite;
     if(!lier&&va(t.x+e))c.x=dix(t.x+e);else if(!lier&&va(t.x-e))c.x=dix(t.x-e);else{c.x=borne(t.x+2,-v.HW,v.HW);c.y=borne(t.y+2,0,v.H)}return c});
   if(!n.length)return;S.items.push(...n);S.sel=n.at(-1).id;if(lier)lier=new Set(n.map(t=>t.id));maj()}
-function supprimerPose(){const l=vises(),j=l.map(jumeau).filter(Boolean),tous=new Set([...l,...j]);if(!l.length)return;jete={p:S.piece,z:S.z,avant:S.items,l:[...tous]};S.items=S.items.filter(t=>!tous.has(t));lier=null;S.sel=surZone(S.z).at(-1)?.id??null;maj()}
+function supprimerPose(){const l=vises(),j=[...l.map(jumeau).filter(Boolean),...l.flatMap(suiteDe)],tous=new Set([...l,...j]);if(!l.length)return;jete={p:S.piece,z:S.z,avant:S.items,l:[...tous]};S.items=S.items.filter(t=>!tous.has(t));lier=null;S.sel=surZone(S.z).at(-1)?.id??null;maj()}
 function reprendrePose(){const l=jete.l.filter(t=>MOTIFS[t.m]),av=jete.avant.map(t=>t.id);for(const t of l){const i=S.items.findIndex(u=>av.indexOf(u.id)>av.indexOf(t.id)||av.indexOf(u.id)<0);S.items.splice(i<0?S.items.length:i,0,t)}S.z=jete.z;S.sel=l.findLast(t=>t.z===S.z)?.id??null;jete=null;maj()}
 function barreMotif(){const t=arme?null:vises()[0],n=vises().length,seuls=surZone(S.z).filter(u=>!u.plein),b=(d,txt,f,off,c='')=>{const x=el('button',{textContent:txt,onclick:f,disabled:!!off,className:c}),g=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');g.setAttribute('viewBox','0 0 24 24');g.setAttribute('aria-hidden','true');p.setAttribute('d',DESSINS[d]);g.append(p);x.prepend(g);x.dataset.a=d;return x},ici=document.activeElement?.closest?.('#gestes button')?.dataset.a;
   if(jete&&(jete.p!==S.piece||arme))jete=null;
@@ -1139,10 +1307,10 @@ function neuf(z,p){                           // le motif armé, posé en z au p
 function survoler(z,p){const a=fantome?.z;fantome=arme&&z?neuf(z,p):null;if(a||fantome)planifier([a,fantome?.z])}
 let cAvant=null;                              // tes couleurs, mises de côté pendant qu'un motif en couleurs est choisi
 function armer(id){arme=id;lier=null;const cm=MOTIFS[id]?.cm;if(cm){cAvant??=S.c;S.c=[...cm]}else if(id&&cAvant){S.c=cAvant;cAvant=null}if(CLIENT&&id&&P==='motif'){if(MOTIFS[id]?.cd)S.c=[...MOTIFS[id].cd];S.choix=id;S.sel=null;return versPas('ou')}if(MOTIFS[id]?.cd)S.c=[...MOTIFS[id].cd];if(id)S.choix=id;fantome=null;if(id)S.sel=null;maj()}
-function poser(z,p){const t={id:S.n++,...neuf(z,p)};if(p[0]||p[1])accroche(t,parties()[z]);S.items.push(t);S.sel=t.id;S.z=z;arme=fantome=null;G3.tampon=performance.now();maj();return t}
+function poser(z,p){const t={id:S.n++,...neuf(z,p)};if(p[0]||p[1])accroche(t,parties()[z]);S.items.push(t);S.sel=t.id;S.z=z;arme=fantome=null;G3.tampon=performance.now();const q=p[0]||p[1]?deployer(t):t;maj();return q}
 $('stage').onpointerdown=e=>{const p=point(e),s=sel(),q=!arme&&!lier&&!touche(S.z,p)&&pocheSous(p),u=q&&touche(q.id,[p[0]-q.poche[0],p[1]-q.poche[1]]);
   if(u){S.z=q.id;S.sel=u.id;montrer(u.z,u.x,u.y);return maj()}
-  if(arme){if(!surTissu(parties()[S.z],p))return;$('stage').setPointerCapture(e.pointerId);drag={t:poser(S.z,p),dx:0,dy:0};return}
+  if(arme){if(!surTissu(parties()[S.z],p))return;$('stage').setPointerCapture(e.pointerId);const t=poser(S.z,p);drag={t,dx:t.x-p[0],dy:t.y-p[1]};return}
   $('stage').setPointerCapture(e.pointerId);
   if(lier||e.shiftKey){const t=touche(S.z,p);if(t){lier??=new Set(s&&s.z===S.z&&!s.plein?[s.id]:[]);if(!lier.delete(t.id))lier.add(t.id);maj()}return}
   if(s&&s.z===S.z&&!s.plein){const l=local(s,p);if(hypot(l[0]-s.w/2,l[1]-haut(s)/2)<16/K){drag={t:s,taille:true};return}}
@@ -1151,7 +1319,7 @@ $('stage').onpointermove=e=>{const p=point(e),v=parties()[S.z];
   if(!drag){if(arme&&(e.pointerType!=='touch')){const ok=surTissu(v,p);survoler(ok?S.z:null,p);if(ok)montrer(S.z,...p)}return}
   const t=drag.t;
   if(drag.taille){const l=local(t,p),h=haut(t),d=hypot(t.w,h);t.w=borne(2*(l[0]*t.w+l[1]*h)/d*t.w/d,1,largMax(t.m))}
-  else{t.x=borne(p[0]+drag.dx,-v.HW,v.HW);t.y=borne(p[1]+drag.dy,0,v.H);accroche(t,v)}montrer(t.z,t.x,t.y);formulaires();planifier([t.z]);garder()};
+  else{t.x=borne(p[0]+drag.dx,-v.HW,v.HW);t.y=borne(p[1]+drag.dy,0,v.H);accroche(t,v)}suivre(t);montrer(t.z,t.x,t.y);formulaires();planifier([t.z]);garder()};
 $('stage').onpointerup=$('stage').onpointercancel=()=>{drag=null};
 $('stage').onpointerleave=()=>survoler(null);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ED){if(arme)armer(null);else if(lier){lier=null;maj()}}});
@@ -1160,9 +1328,9 @@ $('stage').onkeydown=e=>{const t=sel(),d={ArrowLeft:[-1,0],ArrowRight:[1,0],Arro
 // Au doigt : un motif touché se déplace, ailleurs la page défile
 $('stage').addEventListener('touchstart',e=>{const p=point(e.touches[0]),s=sel(),l=s&&s.z===S.z&&!s.plein&&local(s,p);if(arme||touche(S.z,p)||l&&hypot(l[0]-s.w/2,l[1]-haut(s)/2)<16/K)e.preventDefault()},{passive:false});
 const taille=(m,z,w)=>{const q=MOTIFS[m].bb,mh=z==='col'?max(1.8,(PIECES[S.piece].colH||0)-2):z.startsWith('poche')?w*1.36:z==='revers'?5.5:z.startsWith('manche')?16:w*1.3;return max(1,min(largMax(m),dix(min(w,mh*q[2]/q[3]))))};
-function placerA(t,o){const p=PIECES[t.p],b=p.base,m=S.t[t.p],v=parties()[o[1]],ex=m.L/b.L,ec=o[1]==='capuche'&&p.mes?ex:0,ey=v.manche?m.M/b.M:ec||o[1]==='capuche'||o[1]==='col'||o[1]==='revers'?ec||1:m.H/b.H;
+function placerA(t,o){if(t.suite){const l=suiteDe(t);S.items=S.items.filter(u=>u===t||!l.includes(u));t.m=MOTIFS[t.m].scene||t.m;delete t.suite}const p=PIECES[t.p],b=p.base,m=S.t[t.p],v=parties()[o[1]],ex=m.L/b.L,ec=o[1]==='capuche'&&p.mes?ex:0,ey=v.manche?m.M/b.M:ec||o[1]==='capuche'||o[1]==='col'||o[1]==='revers'?ec||1:m.H/b.H;
   const J=/^(coin-.*-)([gd])$/.exec(t.m);if(J&&/^poche[GD]$/.test(o[1]))t.m=J[1]+(o[1]==='pocheG'?'d':'g');   // un coin se tourne vers la bonne poche
-  t.z=o[1];t.x=dix(o[2]*(o[1]==='capuche'?ec||1:ex));t.y=dix(o[3]*ey);t.w=taille(t.m,t.z,o[4]);{let a=v.cou?v.cou[1]:0,b=v.H;for(const [X,Y,L,H] of v.mauvais)if(L>=198){if(Y<=0||Y+H<t.y)a=max(a,Y+H);else if(Y>=t.y)b=min(b,Y)}const q=2*min(t.y-a,b-t.y);if(q>2)t.w=max(1,min(t.w,Math.floor(q*MOTIFS[t.m].bb[2]/MOTIFS[t.m].bb[3]*10)/10))}t.r=0;delete t.plein;delete t.esp;S.z=t.z;montrer(t.z,t.x,t.y)}
+  t.z=o[1];t.x=dix(o[2]*(o[1]==='capuche'?ec||1:ex));t.y=dix(o[3]*ey);t.w=taille(t.m,t.z,o[4]);{let a=v.cou?v.cou[1]:0,b=v.H;for(const [X,Y,L,H] of v.mauvais)if(L>=198){if(Y<=0||Y+H<t.y)a=max(a,Y+H);else if(Y>=t.y)b=min(b,Y)}const q=2*min(t.y-a,b-t.y);if(q>2)t.w=max(1,min(t.w,Math.floor(q*MOTIFS[t.m].bb[2]/MOTIFS[t.m].bb[3]*10)/10))}t.r=0;delete t.plein;delete t.esp;S.z=t.z;t=deployer(t);montrer(t.z,t.x,t.y)}
 
 /* ---------- Étape 2 : moteur 3D maison (WebGL 2) ---------- */
 const TOILE=[.945,.933,.902,1];
@@ -1320,7 +1488,7 @@ $('c3').onpointerdown=e=>{if(!G3.gl)return;$('c3').setPointerCapture(e.pointerId
   d3={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,h,t,dx:t?t.x-h.p[0]:0,dy:t?t.y-h.p[1]:0};if(t){S.sel=t.id;S.z=t.z;maj()}};
 $('c3').onpointermove=e=>{if(!d3){if(arme&&G3.gl&&e.pointerType!=='touch'){const h=viser(e);survoler(h?.z,h?.p)}return}
   if(!d3.bouge&&hypot(e.clientX-d3.x0,e.clientY-d3.y0)<5)return;d3.bouge=true;
-  if(d3.t){const h=viser(e),t=d3.t;if(!h)return;const avant=t.z;if(h.z!==avant){d3.dx=d3.dy=0;t.z=S.z=h.z}t.x=dix(h.p[0]+d3.dx);t.y=dix(h.p[1]+d3.dy);formulaires();planifier([avant,t.z]);garder()}
+  if(d3.t){const h=viser(e),t=d3.t;if(!h)return;const avant=t.z;if(h.z!==avant){d3.dx=d3.dy=0;t.z=S.z=h.z}t.x=dix(h.p[0]+d3.dx);t.y=dix(h.p[1]+d3.dy);suivre(t);formulaires();planifier([avant,t.z]);garder()}
   else{if(fantome)survoler(null);G3.lacet-=(e.clientX-d3.x)*.01;G3.site=min(1.3,max(-.9,G3.site+(e.clientY-d3.y)*.008));d3.x=e.clientX;d3.y=e.clientY;dessiner3D()}};
 $('c3').onpointerup=()=>{const d=d3;d3=null;G3.repos=performance.now()+4000;if(!d||d.bouge||d.t||!d.h)return;
   if(arme){poser(d.h.z,d.h.p);if(CLIENT)versPas('ajuste')}else if(!G){S.z=d.h.z;S.sel=surZone(S.z).find(t=>t.plein)?.id??(CLIENT?S.sel:null);maj()}};       // un clic sur le tissu ouvre cette partie à plat
@@ -1443,7 +1611,7 @@ function formulaires(){
     $('ou').replaceChildren(el('p',{className:'lab',style:'margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',textContent:mo?`Mettre « ${MOTIFS[mo].nom} » sur :`:'Choisis un motif pour le mettre sur :'}),el('div',{className:'row',style:'gap:6px'},...PIECES[S.piece].ou.map(o=>el('button',{textContent:o[0],disabled:!mo,style:'padding:5px 9px;font-size:14px',onclick:()=>{placerA(arme?poser(o[1],[0,0]):sel(),o);G3.tampon=performance.now();CLIENT?versPas('ajuste'):maj()}}))),...boutonsPlein(mo,()=>CLIENT?versPas('ajuste'):maj()));
     const mt=t&&MOTIFS[t.m],suit=f=>v=>{f(v);accorder(t)};$('props').replaceChildren(...(t?.plein?[formDim(t),champ('Espace entre les motifs (cm)',t.esp||0,suit(v=>t.esp=v),{min:0,max:10}),champ('Rotation (°)',t.r,suit(v=>t.r=v),{min:-180,max:180,step:1}),
       ...(mt.img?[]:[champ('Couleur',t.c1,suit(v=>t.c1=v),{type:'color'}),...(deuxCouleurs(mt)?[champ('Deuxième couleur',t.c2,suit(v=>t.c2=v),{type:'color'})]:[])])]
-      :t?[formDim(t),champ('Rotation (°)',t.r,v=>t.r=v,{min:-180,max:180,step:1}),
+      :t?[...lien(t),formDim(t),champ('Rotation (°)',t.r,v=>t.r=v,{min:-180,max:180,step:1}),
       ...(mt.img?[]:[champ('Couleur',t.c1,v=>S.c[0]=t.c1=v,{type:'color'}),...(deuxCouleurs(mt)?[champ('Deuxième couleur',t.c2,v=>S.c[1]=t.c2=v,{type:'color'})]:[])]),
       ...formDistances(t)]
       :arme?[...(m.img?[]:[champ('Couleur',S.c[0],v=>S.c[0]=v,{type:'color'}),...(deuxCouleurs(m)?[champ('Deuxième couleur',S.c[1],v=>S.c[1]=v,{type:'color'})]:[])]),el('div',{className:'row',style:'margin-top:8px'},el('button',{textContent:'Modifier ce motif',onclick:()=>editer(arme)}),
@@ -1692,9 +1860,9 @@ function telecharger(){const d=S.dem;d.regles=SERVICE.regles;d.outil=SERVICE.out
 function curseur(nom,unite,val,set,a,b,pas,aide){const lire=n=>typeof unite==='function'?unite(n):n.toLocaleString('fr-CA')+unite,o=el('output',{textContent:lire(val)}),i=el('input',{type:'range',min:a,max:b,step:pas,value:val,ariaLabel:nom});i.oninput=()=>{set(i.valueAsNumber);o.textContent=lire(i.valueAsNumber);maj(true)};return el('div',{className:'reg'},el('label',{},el('span',{},nom,...(aide?[bulle(aide)]:[])),o),i)}
 function reglagesClient(t){if(!t)return $('props').replaceChildren();const m=MOTIFS[t.m],l=S.items.filter(u=>u.p===S.piece),suit=f=>v=>{f(v);accorder(t)};
   $('props').replaceChildren(...(l.length>1?[el('div',{className:'row',style:'margin-bottom:18px'},...l.map((u,i)=>{const n=w=>`${MOTIFS[w.m].nom}, ${NOMS[w.z].toLowerCase()}`,k=l.slice(0,i+1).filter(w=>n(w)===n(u)).length;return bouton(n(u)+(l.filter(w=>n(w)===n(u)).length>1?` (${k})`:''),u===t,()=>{lier=null;S.sel=u.id;S.z=u.z;montrer(u.z,u.x,u.y);maj()})}))]:[]),
-    curseur(t.plein?'Taille du motif répété':'Taille',()=>`${cm(t.w)} × ${cm(haut(t))} cm`,dix(t.w),suit(v=>t.w=v),t.plein?4:1,largMax(t.m),.5,`Le maximum pour ce motif est ${cm(largMax(t.m))} cm de large, la limite de notre presse.`),formDim(t),...(t.plein?[curseur('Espace entre les motifs',' cm',dix(t.esp||0),suit(v=>t.esp=v),0,10,.5)]:[]),...formDistances(t),curseur('Rotation','°',Math.round(t.r),suit(v=>t.r=v),-180,180,5),
+    curseur(t.plein?'Taille du motif répété':'Taille',()=>`${cm(t.w)} × ${cm(haut(t))} cm`,dix(t.w),suit(v=>t.w=v),t.plein?4:1,largMax(t.m),.5,`Le maximum pour ce motif est ${cm(largMax(t.m))} cm de large, la limite de notre presse.`),...lien(t),formDim(t),...(t.plein?[curseur('Espace entre les motifs',' cm',dix(t.esp||0),suit(v=>t.esp=v),0,10,.5)]:[]),...formDistances(t),curseur('Rotation','°',Math.round(t.r),suit(v=>t.r=v),-180,180,5),
     ...(m.img?[]:[el('div',{className:'row'},champ('Couleur',t.c1,suit(v=>S.c[0]=t.c1=v),{type:'color'}),...(deuxCouleurs(m)?[champ('Détails',t.c2,suit(v=>S.c[1]=t.c2=v),{type:'color'})]:[]))]),
-    el('div',{className:'row',style:'margin-top:16px'},el('button',{textContent:'Voir sur un vrai vêtement',onclick:()=>ouvrirEssai(S.piece)}),el('button',{textContent:'Changer de place',onclick:()=>{const a=t.m,j=jumeau(t);S.c=[t.c1,t.c2];if(j)S.items=S.items.filter(u=>u!==j);retirer();arme=a;versPas('ou')}})))}
+    el('div',{className:'row',style:'margin-top:16px'},el('button',{textContent:'Voir sur un vrai vêtement',onclick:()=>ouvrirEssai(S.piece)}),el('button',{textContent:'Changer de place',onclick:()=>{const q=suiteDe(t),a=q.length?MOTIFS[t.m].scene:t.m,j=jumeau(t);S.c=[t.c1,t.c2];S.items=S.items.filter(u=>u!==j&&(u===t||!q.includes(u)));retirer();arme=a;versPas('ou')}})))}
 function preparerClient(){$('cpied').before($('ptitre').nextSibling);const o=$('mes').parentElement;o.id='outils';$('ou').after($('props'),$('info'),o);$('ou').before($('w2'));$('mini').before($('zones'),$('gestes'),$('dit'),el('div',{id:'plat'}));$('plat').append($('stage'),$('mini'));
   $('mes').parentElement.querySelector('summary').textContent='Mesures réelles';$('neuf').hidden=$('par').parentElement.hidden=true;$('imp').textContent='Importer mon image';$('imp').className='main';$('cherche').placeholder='Chercher : Japon, fleur, animal…';$('cherche').after(el('div',{id:'puces'}));
   $('mes0').before($('etat'));monde();setTimeout(()=>{try{modeles()}catch(x){console.error(x);$('modeles').closest('.bande').hidden=true}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(BLOQUE)return dire('lpmsg','Atchô est déjà ouvert dans un autre onglet. Ferme-le, puis recharge cette page.');AJOUT=false;nouveau()});document.querySelectorAll('[data-cond]').forEach(b=>b.onclick=conditions);$('condx').onclick=()=>$('cond').close();$('reprend').onclick=()=>accueil();
@@ -1714,7 +1882,7 @@ const cm=n=>dix(n).toLocaleString('fr-CA');
 const fiche=k=>el('div',{className:'fiche'},vues[k]||el('span'),el('div',{},el('h3',{textContent:PIECES[k].nom+(S.t[k].q>1?` × ${S.t[k].q}`:'')}),el('p',{className:'note',textContent:[TISSUS[S.t[k].tissu]?.nom||'Tissu non précisé',S.t[k].taille&&'taille '+S.t[k].taille].filter(Boolean).join(', ')}),
   el('ul',{},...S.items.filter(t=>t.p===k).map(t=>el('li',{textContent:`${MOTIFS[t.m].nom} : ${NOMS[t.z].toLowerCase()}, ${mesure(t)}`})))));
 function garder(){clearTimeout(garder.t);garder.t=setTimeout(()=>{if(!ACC)sauver()},700)}
-function maj(saisie){if(!saisie)formulaires();if(S.e===2){parties();planifier()}garder()}
+function maj(saisie){suivre(sel());if(!saisie)formulaires();if(S.e===2){parties();planifier()}garder()}
 function agrandir(on){G=on;fantome=null;$(on?'main3':'mini').append($('b3'));G3.zoom=1;G3.dessus=false;G3.cible=null;if(on)$('grand').showModal();else G3.repos=0;maj()}
 $('agr').onclick=()=>agrandir(true);$('ferme').onclick=()=>{$('grand').close();agrandir(false)};$('grand').onclose=()=>{if(G&&!$('grand').open)agrandir(false)};
 function aller(e){versPas({1:'vetement',2:'ajuste',3:'recap'}[e]||'recap')}
@@ -1769,6 +1937,7 @@ const nombre=v=>typeof v==='number'&&Number.isFinite(v),teinte=v=>/^#[0-9a-f]{6}
 function propre(e){                           // ne garde d'un état lu sur le disque que ce qui est valide
   const d=depart(),s=Object.assign(d,Object.fromEntries(Object.entries(e||{}).filter(([k])=>k in d||['idt','nom','garde'].includes(k)))),b=depart();
   s.items=(Array.isArray(s.items)?s.items:[]).map(t=>/^col-protee-[gd]$/.test(t?.m)?{...t,m:'col-protee'}:t).filter(t=>t&&Object.hasOwn(MOTIFS,t.m)&&Object.hasOwn(PIECES,t.p)&&[t.x,t.y,t.w,t.r].every(nombre)&&t.w>0&&t.w<200&&teinte(t.c1)&&teinte(t.c2)&&Object.hasOwn(construire(t.p,b.t[t.p]),t.z));
+  for(const t of s.items)if(typeof t.suite!=='string'||t.suite.length>40||!MOTIFS[t.m].scene)delete t.suite;
   for(const t of s.items)if(t.plein){const v=construire(t.p,b.t[t.p])[t.z];if(fenetre(v)){t.plein=1;t.w=max(4,min(t.w,PLAQUE));t.esp=nombre(t.esp)?max(0,min(10,t.esp)):0}else delete t.plein}
   s.items=s.items.filter(t=>!construire(t.p,b.t[t.p])[t.z].deco).slice(0,400);s.items.forEach((t,i)=>t.id=i+1);s.n=s.items.length+1;s.sel=null;
   for(const k in b.t){const q=s.t?.[k]||{};b.t[k]=Object.fromEntries(Object.entries(b.t[k]).map(([c,v])=>[c,c==='col'?(teinte(q[c])?q[c]:v):c==='tissu'?(Object.hasOwn(TISSUS,q[c])?q[c]:''):c==='taille'?texte(q[c],20):nombre(q[c])&&q[c]>0&&q[c]<=200?q[c]:v]))}s.t=b.t;s.dem={nom:texte(s.dem?.nom,80),contact:texte(s.dem?.contact,120),date:/^\d{4}-\d\d-\d\d$/.test(s.dem?.date)?s.dem.date:'',note:texte(s.dem?.note,1000),regles:texte(s.dem?.regles,20),outil:texte(s.dem?.outil,20),envoi:nombre(s.dem?.envoi)&&abs(s.dem.envoi)<8e15?s.dem.envoi:0};
